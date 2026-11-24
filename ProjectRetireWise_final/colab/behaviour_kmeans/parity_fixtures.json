@@ -1,0 +1,3002 @@
+[
+{
+"raw": {
+"surplus_ratio": 0.06273866651166737,
+"buffer_months": 53.83282805817453,
+"debt_income": 2.7024862798871023
+},
+"cluster": 3,
+"distance": 1.962506011705089,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.7495842877219364,
+"buffer_months": 52.413206723775716,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.653148077721197,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.4926735718801156,
+"buffer_months": 28.076097170623246,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.7239999363869606,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8628260308646885,
+"buffer_months": 0.0,
+"debt_income": 6.64196822489391
+},
+"cluster": 1,
+"distance": 1.9654873105895028,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.9887507085859815,
+"buffer_months": 47.559715152825184,
+"debt_income": 11.867521772182618
+},
+"cluster": 1,
+"distance": 3.4450643640729615,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.9617282544110026,
+"buffer_months": 9.612722031470673,
+"debt_income": 0.5273040955366004
+},
+"cluster": 2,
+"distance": 1.7215929739366531,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4107993030660095,
+"buffer_months": 30.89332921628222,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.4735759172072256,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.07306563622752615,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.3473301195607852,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4705149361437353,
+"buffer_months": 11.544128639118638,
+"debt_income": 2.4072806878439423
+},
+"cluster": 1,
+"distance": 2.04419120694942,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.5761592234944832,
+"buffer_months": 0.2240545231245572,
+"debt_income": 1.8535329727372782
+},
+"cluster": 2,
+"distance": 1.383594860465238,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8310017385905364,
+"buffer_months": 0.0,
+"debt_income": 10.165802956390433
+},
+"cluster": 1,
+"distance": 2.16258914108245,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.09929291735631551,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.316670321160506,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.23056940924912506,
+"buffer_months": 52.28036260157284,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.7899511693562862,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.351870894136241,
+"buffer_months": 23.257908066643722,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.3078688287531395,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5408452595476891,
+"buffer_months": 22.766770293018748,
+"debt_income": 7.079900316127324
+},
+"cluster": 1,
+"distance": 2.3839595719844766,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.012640634574628162,
+"buffer_months": 38.27979484729993,
+"debt_income": 1.8094562300204244
+},
+"cluster": 3,
+"distance": 1.5545092621507572,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3992163320295312,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0438896715672972,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9195701276220536,
+"buffer_months": 0.0,
+"debt_income": 3.6050409777488435
+},
+"cluster": 0,
+"distance": 2.189524411793829,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.6851925653737609,
+"buffer_months": 39.73288430030723,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.989285004959353,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8623704278624489,
+"buffer_months": 54.23500729175561,
+"debt_income": 1.745519445131123
+},
+"cluster": 3,
+"distance": 1.6009974677280352,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0188412625791692,
+"buffer_months": 0.0,
+"debt_income": 2.1666299813869396
+},
+"cluster": 2,
+"distance": 1.9931924965093637,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.7101422354911748,
+"buffer_months": 38.49430231334885,
+"debt_income": 4.515454033559042
+},
+"cluster": 3,
+"distance": 2.4346653939414713,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.4726117946071753,
+"buffer_months": 14.369352760910692,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.608678827053298,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3306744579647598,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0287731826860926,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4370078229955991,
+"buffer_months": 22.331116353912236,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.2849205251662483,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.9178705884934191,
+"buffer_months": 39.465643802310865,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.3294887367357828,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6820230214119358,
+"buffer_months": 0.0,
+"debt_income": 8.204212480074524
+},
+"cluster": 1,
+"distance": 2.3926721763542274,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6114655574412198,
+"buffer_months": 31.145909189759408,
+"debt_income": 10.910151767886603
+},
+"cluster": 1,
+"distance": 2.4036748528792846,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.1223443048079613,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5263170757931128,
+"buffer_months": 8.205843092554892,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.9785506328704874,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4643220257884735,
+"buffer_months": 0.0,
+"debt_income": 6.156042993866501
+},
+"cluster": 1,
+"distance": 2.009220640798616,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.3146235513777178,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.023079475713882,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0514849310821337,
+"buffer_months": 0.0,
+"debt_income": 6.879992611333451
+},
+"cluster": 1,
+"distance": 2.0730814649774727,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6498298314479004,
+"buffer_months": 0.0,
+"debt_income": 5.33373851576536
+},
+"cluster": 1,
+"distance": 1.4875916316745714,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9509868772014736,
+"buffer_months": 30.93136014637626,
+"debt_income": 10.75848628459201
+},
+"cluster": 1,
+"distance": 3.2565853074806013,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.35691854553759894,
+"buffer_months": 34.83917183116935,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.8065550003532254,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.47088462523277896,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0826270233405577,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.20121295030535258,
+"buffer_months": 57.056291734910985,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.7631401973499998,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.19117799999648355,
+"buffer_months": 0.0,
+"debt_income": 11.65872850153896
+},
+"cluster": 1,
+"distance": 1.7818480804187014,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6682963519716878,
+"buffer_months": 23.896533580762235,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.0651647584103454,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.9677295125616521,
+"buffer_months": 54.92786382743449,
+"debt_income": 1.3488688979109478
+},
+"cluster": 2,
+"distance": 2.8486431066337703,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.009447563292163341,
+"buffer_months": 0.0,
+"debt_income": 7.911300079308759
+},
+"cluster": 1,
+"distance": 1.4721062545535597,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7333512727778202,
+"buffer_months": 57.68105068418742,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.7062162667947995,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.08806545974928293,
+"buffer_months": 11.03336379058147,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.149001439745024,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.41007522109617156,
+"buffer_months": 48.9133072975063,
+"debt_income": 1.358459430302676
+},
+"cluster": 3,
+"distance": 1.0467569883218897,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7833871538276136,
+"buffer_months": 48.12219467983703,
+"debt_income": 6.279649835702127
+},
+"cluster": 3,
+"distance": 2.971331680794009,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.7890885877518312,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.0719421312812691,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.868078305118859,
+"buffer_months": 14.914186392538973,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.0094262551066304,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.4025353974173866,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4473116138902724,
+"buffer_months": 18.63421182319169,
+"debt_income": 6.460756558526936
+},
+"cluster": 1,
+"distance": 2.284640851565456,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5289685068668768,
+"buffer_months": 0.0,
+"debt_income": 2.2950321610187685
+},
+"cluster": 0,
+"distance": 1.4573158395797017,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.06401312935548509,
+"buffer_months": 0.0,
+"debt_income": 11.520851004314114
+},
+"cluster": 1,
+"distance": 1.6073282095798578,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6350226783546131,
+"buffer_months": 3.042578757963672,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9560202259652201,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.2182075206928251,
+"buffer_months": 0.0,
+"debt_income": 3.7646576640269265
+},
+"cluster": 1,
+"distance": 1.8891366496451307,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.657023087296837,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9472572602530922,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7065517997547959,
+"buffer_months": 11.836954189904791,
+"debt_income": 7.664999592265234
+},
+"cluster": 1,
+"distance": 2.44366367256292,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.023335643731499545,
+"buffer_months": 0.0,
+"debt_income": 7.583456696154224
+},
+"cluster": 1,
+"distance": 1.433914469547721,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5597137225050357,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9066404334936999,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6681834689308896,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9549395531319195,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.12701860855557157,
+"buffer_months": 0.0,
+"debt_income": 11.33765435768209
+},
+"cluster": 1,
+"distance": 1.722137736490598,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.5517009393685808,
+"buffer_months": 15.166473023058405,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6883481474251303,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.247252580363353,
+"buffer_months": 22.835085810032563,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.297488825837229,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5763813306579597,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9100868067901036,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.9623555509047661,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.2961713492435665,
+"buffer_months": 45.16392818202034,
+"debt_income": 3.5963264746860144
+},
+"cluster": 1,
+"distance": 2.6364604870563437,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.306133569122493,
+"buffer_months": 45.79085708408888,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.7168253016101445,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.1732893854818083,
+"buffer_months": 4.875738666959428,
+"debt_income": 3.2309315960806857
+},
+"cluster": 1,
+"distance": 1.7230721115640901,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7339735519828494,
+"buffer_months": 0.0,
+"debt_income": 2.245720638488626
+},
+"cluster": 1,
+"distance": 1.709139540795746,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.41296646905852774,
+"buffer_months": 53.0353478833288,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 2.1453699265585655,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.25798072790883,
+"buffer_months": 0.0,
+"debt_income": 9.909201380425591
+},
+"cluster": 1,
+"distance": 2.2879019038540402,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.18550247608802795,
+"buffer_months": 22.243967689575154,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.8965881447512317,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.39364976595550516,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9536481452504335,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.3708289072447981,
+"buffer_months": 53.79520384555077,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.0002168288402875,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.4988424284703572,
+"buffer_months": 0.0,
+"debt_income": 11.961253980375764
+},
+"cluster": 1,
+"distance": 2.1778690772878333,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8479498967272026,
+"buffer_months": 0.0,
+"debt_income": 4.740230582477243
+},
+"cluster": 1,
+"distance": 2.4650429219842165,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.10307277652453783,
+"buffer_months": 11.066738546794735,
+"debt_income": 9.092287974220664
+},
+"cluster": 1,
+"distance": 1.74885228648221,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.3032380340867977,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.035155891013011,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4166519122218835,
+"buffer_months": 0.0,
+"debt_income": 4.650223668020776
+},
+"cluster": 1,
+"distance": 1.908039977626401,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.1299280793349029,
+"buffer_months": 43.298413111179734,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.5503375096174359,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7986583657634676,
+"buffer_months": 23.245937838638667,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.0415925831105577,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9823721468715152,
+"buffer_months": 0.0,
+"debt_income": 9.903880803600483
+},
+"cluster": 1,
+"distance": 2.8862443915906786,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8014298624909029,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.086915917946526,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.2081087872460292,
+"buffer_months": 10.608453548213763,
+"debt_income": 5.355276435475616
+},
+"cluster": 1,
+"distance": 1.9747444013450133,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.37598047831958237,
+"buffer_months": 0.0,
+"debt_income": 2.6063381556926695
+},
+"cluster": 1,
+"distance": 1.6149952568943045,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.4227774754665994,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9351002370006078,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7154732340072426,
+"buffer_months": 0.0,
+"debt_income": 5.4602097978287985
+},
+"cluster": 1,
+"distance": 1.6057417970770533,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.358064094017708,
+"buffer_months": 0.0,
+"debt_income": 10.995887219680837
+},
+"cluster": 1,
+"distance": 2.2879019038540402,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.8835611748159031,
+"buffer_months": 23.64661528349808,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.2823580694650256,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.4174401883356609,
+"buffer_months": 30.200186879184418,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.4600006745733434,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.6511892011440521,
+"buffer_months": 29.05456611803588,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.8559827024693156,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8353378057629512,
+"buffer_months": 31.616232003003432,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.401942697278225,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.07133397687287935,
+"buffer_months": 32.17248477247607,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1238770956424669,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.683593622864211,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.966493176737157,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9489918261207935,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.2417739110844543,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.98045583219149,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3986778502630588,
+"buffer_months": 0.0,
+"debt_income": 0.7967786220393478
+},
+"cluster": 2,
+"distance": 1.5386364983335945,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.9086235589849456,
+"buffer_months": 27.903807245852427,
+"debt_income": 9.131514259893454
+},
+"cluster": 1,
+"distance": 2.6867256701815823,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5724511739043536,
+"buffer_months": 45.664186351758744,
+"debt_income": 10.19632011175736
+},
+"cluster": 1,
+"distance": 2.94376973787153,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.203691726841722,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1590490638101205,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.39131244788947095,
+"buffer_months": 0.0,
+"debt_income": 7.159714048273456
+},
+"cluster": 1,
+"distance": 1.8056762806246567,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6764147178204369,
+"buffer_months": 56.19858939914105,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.6475608206951513,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.2711148169594098,
+"buffer_months": 0.0,
+"debt_income": 9.643999173600648
+},
+"cluster": 1,
+"distance": 2.2879019038540402,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.7951939533807428,
+"buffer_months": 0.0,
+"debt_income": 7.7241776375122235
+},
+"cluster": 1,
+"distance": 1.9622868418313837,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8764070372675801,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1874779806575566,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5876382653575987,
+"buffer_months": 0.0,
+"debt_income": 2.5084488943692755
+},
+"cluster": 0,
+"distance": 1.565968880904654,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.12075006586779247,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.1185016954390579,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4614188076237418,
+"buffer_months": 57.50100173971746,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.863407747546819,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.30111162716929707,
+"buffer_months": 31.3979321979655,
+"debt_income": 1.0170947368045278
+},
+"cluster": 3,
+"distance": 0.7060063686360296,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.0930203233428184,
+"buffer_months": 0.0,
+"debt_income": 0.47526693706358225
+},
+"cluster": 2,
+"distance": 0.8883496304969565,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.36795089235898093,
+"buffer_months": 0.0,
+"debt_income": 0.8899331738088838
+},
+"cluster": 2,
+"distance": 0.8400696726370741,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.016929017035886007,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.2276667924229774,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0053947306507838,
+"buffer_months": 27.257445120388304,
+"debt_income": 8.487784632295131
+},
+"cluster": 1,
+"distance": 2.6284129479963885,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.1163524851967539,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.1223795243767531,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5472916017973404,
+"buffer_months": 40.68549816077779,
+"debt_income": 4.873544684845393
+},
+"cluster": 3,
+"distance": 2.4898484444463547,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.10419135476659469,
+"buffer_months": 0.0,
+"debt_income": 4.565161873371003
+},
+"cluster": 1,
+"distance": 0.9702738582502773,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3334471142013882,
+"buffer_months": 45.3274253998711,
+"debt_income": 4.0563908481835655
+},
+"cluster": 1,
+"distance": 2.093215937776653,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.567047347173558,
+"buffer_months": 0.0,
+"debt_income": 9.422884832384543
+},
+"cluster": 1,
+"distance": 2.2841464648680754,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.3817779405727131,
+"buffer_months": 42.773456383789664,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 2.034649615411041,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.6508342154901845,
+"buffer_months": 0.0,
+"debt_income": 7.97686662664257
+},
+"cluster": 1,
+"distance": 2.317271117464587,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.19417907993563954,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1723885013613227,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7683949121603343,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.4339971501294748,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.6186201453033217,
+"buffer_months": 26.842756909156115,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.1028417769830545,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8697464486895314,
+"buffer_months": 53.344373623111146,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.3595775746671288,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7109965108784984,
+"buffer_months": 29.630000334849534,
+"debt_income": 0.8794970739558354
+},
+"cluster": 3,
+"distance": 0.7709956084062695,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6663942422156204,
+"buffer_months": 18.77790975701554,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.8438349912324563,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.4493934431844737,
+"buffer_months": 0.0,
+"debt_income": 5.684064156820606
+},
+"cluster": 1,
+"distance": 1.2497018274728082,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.41977675294628747,
+"buffer_months": 27.484011943594385,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.7143645647996526,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.9966480821012698,
+"buffer_months": 18.993691492804064,
+"debt_income": 9.246167778416165
+},
+"cluster": 1,
+"distance": 2.520097509375147,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3582296617618637,
+"buffer_months": 43.96956840316491,
+"debt_income": 5.342322878979198
+},
+"cluster": 1,
+"distance": 2.6612102950215974,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3438652178477422,
+"buffer_months": 40.974795326732945,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.646742261366266,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.5584437273312399,
+"buffer_months": 38.22981122327369,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.307820090448866,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.18831315241378066,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.068431040569306,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7771548106416089,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.4476294397268066,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.4426927177462403,
+"buffer_months": 0.0,
+"debt_income": 2.3468694364837934
+},
+"cluster": 1,
+"distance": 1.2837427309873164,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.1576702436666684,
+"buffer_months": 19.28567642409422,
+"debt_income": 5.856937630226705
+},
+"cluster": 1,
+"distance": 2.2556797869632703,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8079604561017151,
+"buffer_months": 39.383025955616205,
+"debt_income": 9.212293512567866
+},
+"cluster": 1,
+"distance": 3.1962857341414623,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.3756456192324067,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9671031243258641,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.27688204807172045,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0326069246549612,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.1607137375413008,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9042731871986058,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.2285193237452459,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.31412993711596915,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0284756370865205,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8258994433422902,
+"buffer_months": 47.54643634562386,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.6544249395157262,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.4842193252714675,
+"buffer_months": 0.0,
+"debt_income": 1.9309794502462458
+},
+"cluster": 2,
+"distance": 1.4268439674373377,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8095255628051965,
+"buffer_months": 53.60945143567261,
+"debt_income": 0.5933678485392702
+},
+"cluster": 3,
+"distance": 1.0827286712997612,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.15827132122747822,
+"buffer_months": 0.0,
+"debt_income": 2.565978987921363
+},
+"cluster": 1,
+"distance": 1.2988301621924025,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8833900259946388,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1975940111915797,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4188895277151,
+"buffer_months": 49.85683275648428,
+"debt_income": 11.877711016510823
+},
+"cluster": 1,
+"distance": 2.9874536216516967,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.02981254410437062,
+"buffer_months": 39.95913473092672,
+"debt_income": 6.841781217755194
+},
+"cluster": 1,
+"distance": 2.1850201860921903,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8810572783690334,
+"buffer_months": 36.471673723709195,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.253751739407014,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.453342812796986,
+"buffer_months": 0.0,
+"debt_income": 5.052613694963013
+},
+"cluster": 1,
+"distance": 1.928842866395945,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.6287027261717921,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9304486745356492,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.1694424379278092,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8199914457252193,
+"buffer_months": 0.0,
+"debt_income": 8.165546161278831
+},
+"cluster": 1,
+"distance": 2.6390545202792643,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.6337322875498392,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9331460395019471,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8863103719521026,
+"buffer_months": 0.0,
+"debt_income": 8.235943799973894
+},
+"cluster": 1,
+"distance": 2.161051292096979,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.9689619978927159,
+"buffer_months": 16.054908883231832,
+"debt_income": 3.222455701107205
+},
+"cluster": 1,
+"distance": 2.1000404271789983,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.25601469510964114,
+"buffer_months": 0.0,
+"debt_income": 1.41108013461172
+},
+"cluster": 0,
+"distance": 1.1415359332537451,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.2098971830480978,
+"buffer_months": 2.1130575940337826,
+"debt_income": 10.15945936781653
+},
+"cluster": 1,
+"distance": 1.2945338669495143,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.2890037202136364,
+"buffer_months": 16.455394763432455,
+"debt_income": 7.297179833486837
+},
+"cluster": 1,
+"distance": 2.3002147125065644,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.7180077336323298,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.3583464109374492,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7676502437553108,
+"buffer_months": 45.463836189139286,
+"debt_income": 8.88514392972335
+},
+"cluster": 1,
+"distance": 2.7534708913243744,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.5543459657517833,
+"buffer_months": 0.0,
+"debt_income": 4.649866705232141
+},
+"cluster": 1,
+"distance": 1.2876362542814122,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4338694242052739,
+"buffer_months": 57.77479910281176,
+"debt_income": 2.456863781145602
+},
+"cluster": 1,
+"distance": 2.8468896537522874,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.32701803389103157,
+"buffer_months": 16.72100181442836,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.7513926812613391,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.379819742626482,
+"buffer_months": 17.280394370414733,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.698490439259602,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.9512360509057358,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.33552709256967894,
+"buffer_months": 0.0,
+"debt_income": 11.070333153635076
+},
+"cluster": 1,
+"distance": 1.6310407627344667,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.817538250691024,
+"buffer_months": 34.33489744659214,
+"debt_income": 0.9013024648444139
+},
+"cluster": 2,
+"distance": 2.3613080924346312,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.1878140440714504,
+"buffer_months": 53.08676747402911,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.8115642050859075,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3335481380646161,
+"buffer_months": 0.0,
+"debt_income": 10.404793160830247
+},
+"cluster": 1,
+"distance": 2.2879019038540402,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.4856939265664713,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3169525079679532,
+"buffer_months": 0.0,
+"debt_income": 5.634674670442081
+},
+"cluster": 1,
+"distance": 1.967873593798462,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.3671241962707308,
+"buffer_months": 58.11351888466117,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 2.0801289129980973,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.5194979148519825,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.121083596183917,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.883939040146001,
+"buffer_months": 34.76445445658272,
+"debt_income": 3.883546339670664
+},
+"cluster": 3,
+"distance": 2.3492448057106294,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.07219285761610306,
+"buffer_months": 45.13467081849096,
+"debt_income": 9.633340490249866
+},
+"cluster": 1,
+"distance": 2.43873789561364,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.12382329885823995,
+"buffer_months": 0.0,
+"debt_income": 5.8912301653300005
+},
+"cluster": 1,
+"distance": 1.1198149770587367,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0851611688375185,
+"buffer_months": 37.14995106962875,
+"debt_income": 1.6210523217334765
+},
+"cluster": 2,
+"distance": 2.6662746314759467,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.13763534590498572,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.104289177948212,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.5692989733247242,
+"buffer_months": 0.0,
+"debt_income": 6.710102661069202
+},
+"cluster": 1,
+"distance": 1.5194817980948196,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.23243741251833,
+"buffer_months": 49.073183594685986,
+"debt_income": 1.2155141093018682
+},
+"cluster": 2,
+"distance": 2.749329112511762,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.8762013447796779,
+"buffer_months": 10.420871298594772,
+"debt_income": 10.923344683414054
+},
+"cluster": 1,
+"distance": 2.2497726510867113,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3893156142999028,
+"buffer_months": 19.945164837877634,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.2222943501815715,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8039760682140011,
+"buffer_months": 4.210394499017582,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.2214513523907107,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.18991326309297873,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.067472705602631,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.615970320487376,
+"buffer_months": 58.92558709609188,
+"debt_income": 1.3961324584172754
+},
+"cluster": 3,
+"distance": 2.6286715297062524,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5205229470974748,
+"buffer_months": 18.65558783888901,
+"debt_income": 0.15265739034000747
+},
+"cluster": 3,
+"distance": 0.4714926447989243,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6781753850418815,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9623078319596557,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.2303260793884334,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0469879853370165,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3690206074557292,
+"buffer_months": 12.992686026602321,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.0020768717812265,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6087251766433144,
+"buffer_months": 35.209934922028275,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.2794988283868842,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6722245961082947,
+"buffer_months": 45.31084224777943,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.495153897944998,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.3874359511697456,
+"buffer_months": 0.0,
+"debt_income": 11.016822071382313
+},
+"cluster": 1,
+"distance": 2.016762701255056,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.723675904568611,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.3666077120565885,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.40529739672124965,
+"buffer_months": 36.148345740048974,
+"debt_income": 1.7508182283913167
+},
+"cluster": 1,
+"distance": 2.1973805275591944,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.2809066883161706,
+"buffer_months": 28.527870292173894,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.8087209827002592,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.23942237114328746,
+"buffer_months": 0.0,
+"debt_income": 1.2371299266268156
+},
+"cluster": 0,
+"distance": 1.0739288294010567,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.2683519132503418,
+"buffer_months": 0.0,
+"debt_income": 0.39629377774925434
+},
+"cluster": 2,
+"distance": 1.5135713591410676,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7955181027005058,
+"buffer_months": 36.69669472170759,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1156569821641011,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3530231937043151,
+"buffer_months": 0.0,
+"debt_income": 8.143429166208751
+},
+"cluster": 1,
+"distance": 1.5060734478579398,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9930688701679946,
+"buffer_months": 9.40014381803248,
+"debt_income": 4.9331158428548765
+},
+"cluster": 1,
+"distance": 2.595021534377489,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.4582688026510231,
+"buffer_months": 0.0,
+"debt_income": 3.192502139567207
+},
+"cluster": 1,
+"distance": 1.6974136052625381,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3676543224043247,
+"buffer_months": 0.0,
+"debt_income": 4.47448611447474
+},
+"cluster": 1,
+"distance": 1.0472858755682803,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8505236362107658,
+"buffer_months": 24.353469316727182,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1336564389173618,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3219704251474509,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0284528523063468,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.1504558839738463,
+"buffer_months": 3.662228847165434,
+"debt_income": 6.773999394971071
+},
+"cluster": 1,
+"distance": 1.8630975167188237,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.17972661989549632,
+"buffer_months": 48.14012712855958,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.0998460048966638,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8052284177961408,
+"buffer_months": 18.23549946909694,
+"debt_income": 4.49017903494153
+},
+"cluster": 1,
+"distance": 1.9814608863500829,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6920278428011661,
+"buffer_months": 38.178094196758394,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.3929246051336768,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.24283309548158427,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1067209417132249,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4148085802685113,
+"buffer_months": 24.25913883477351,
+"debt_income": 3.0410223247561086
+},
+"cluster": 1,
+"distance": 2.309045904349428,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.6294627452365301,
+"buffer_months": 36.57297382865187,
+"debt_income": 1.8502888495949161
+},
+"cluster": 1,
+"distance": 2.346924979832915,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.2664547155310695,
+"buffer_months": 4.801756546612747,
+"debt_income": 2.4283434980833642
+},
+"cluster": 1,
+"distance": 1.2293239242886262,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.866129643327265,
+"buffer_months": 0.0,
+"debt_income": 3.439139045584847
+},
+"cluster": 1,
+"distance": 1.808056776688092,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.013230686222042376,
+"buffer_months": 0.0,
+"debt_income": 0.5081979486827586
+},
+"cluster": 2,
+"distance": 1.0393065445054062,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.1970398279369452,
+"buffer_months": 0.0,
+"debt_income": 4.030911779829859
+},
+"cluster": 1,
+"distance": 0.931612448166163,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.6802284746729845,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.3050538753359937,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3102822468216409,
+"buffer_months": 12.148872694169876,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.9703906219798821,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.4228504000302618,
+"buffer_months": 55.61522696479129,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.841710824050228,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.2711295033729191,
+"buffer_months": 0.5667204767032952,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9506459953522415,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7442254323124242,
+"buffer_months": 38.15551502430645,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.05191702615193,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.430168624605765,
+"buffer_months": 13.15146026906968,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.0078965715946127,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.08303635292602252,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.3431566515821798,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.6613689411731993,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.2796808826515162,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.19094310114153523,
+"buffer_months": 32.82796802161583,
+"debt_income": 1.204568308847104
+},
+"cluster": 3,
+"distance": 0.9665394624218998,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.8492348329249131,
+"buffer_months": 35.01849095194887,
+"debt_income": 9.80558330494045
+},
+"cluster": 1,
+"distance": 2.7227304540775346,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.10181589652618617,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.312600911831378,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3328647615235667,
+"buffer_months": 0.0,
+"debt_income": 9.745727771350648
+},
+"cluster": 1,
+"distance": 2.2879019038540402,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.46637665966905106,
+"buffer_months": 27.14424721799954,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.7107331227373561,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6284490254619852,
+"buffer_months": 58.661847784912055,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1112179445561088,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.4936727075936549,
+"buffer_months": 0.0,
+"debt_income": 0.09801818065756596
+},
+"cluster": 2,
+"distance": 0.9992855144466699,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3932138269777865,
+"buffer_months": 0.0,
+"debt_income": 6.030856556347903
+},
+"cluster": 1,
+"distance": 1.237465448571477,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6721315748301997,
+"buffer_months": 53.7988914532469,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1064149570265889,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.8478259593645139,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.1473317075163854,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.9760638104051766,
+"buffer_months": 34.74981774166798,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.2981136968862874,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.23973874252150895,
+"buffer_months": 26.12327050880246,
+"debt_income": 11.385264368806059
+},
+"cluster": 1,
+"distance": 2.095466823527318,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.187580804315509,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.05938148783338493,
+"buffer_months": 43.789807673968326,
+"debt_income": 2.5206832367496137
+},
+"cluster": 3,
+"distance": 1.840127280547454,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5444135719523611,
+"buffer_months": 0.0,
+"debt_income": 2.3320753890754067
+},
+"cluster": 0,
+"distance": 1.4760090210848453,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.3222713004157032,
+"buffer_months": 0.0,
+"debt_income": 0.6833858534268691
+},
+"cluster": 2,
+"distance": 0.7574595342352487,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.428050425373657,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.0567636211681724,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4541596551846812,
+"buffer_months": 32.4040950755872,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.5023117870162865,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.7604079603930209,
+"buffer_months": 39.408420825234124,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.4706794251001942,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.9002036378046983,
+"buffer_months": 29.579619434205522,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.244756267652627,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7754055060558183,
+"buffer_months": 48.18634082441562,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.617729090177855,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.66497164543542,
+"buffer_months": 0.0,
+"debt_income": 0.6518974246290457
+},
+"cluster": 2,
+"distance": 1.0743031379575019,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5181365691068924,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9046189787580443,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3264699418614754,
+"buffer_months": 0.0,
+"debt_income": 1.171079512873856
+},
+"cluster": 2,
+"distance": 1.6379406182626643,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.17351835091813395,
+"buffer_months": 0.0,
+"debt_income": 10.670894609213887
+},
+"cluster": 1,
+"distance": 1.7644658750465985,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5165271356495884,
+"buffer_months": 0.0,
+"debt_income": 2.432678431549996
+},
+"cluster": 0,
+"distance": 1.5249328455001936,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6726243929186011,
+"buffer_months": 0.0,
+"debt_income": 6.255680787495109
+},
+"cluster": 1,
+"distance": 2.208691518302503,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.9989370341610488,
+"buffer_months": 31.168102236225277,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.4788877791678767,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.179522049645788,
+"buffer_months": 48.07025778730139,
+"debt_income": 1.7024254754079702
+},
+"cluster": 2,
+"distance": 2.842561202356061,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.4668473983616828,
+"buffer_months": 15.817962287968939,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.099515970139657,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.04168275146390554,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.1985141542903661,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.16147194800566833,
+"buffer_months": 17.37061313867146,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 0.9414324091376778,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7610611856800866,
+"buffer_months": 0.0,
+"debt_income": 3.712424683600352
+},
+"cluster": 0,
+"distance": 2.119605202338032,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.7360657828509152,
+"buffer_months": 23.644769580082514,
+"debt_income": 10.526583234714586
+},
+"cluster": 1,
+"distance": 2.8620827024939994,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.18190224655517406,
+"buffer_months": 5.661530468797538,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.294772350263174,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4272368200598518,
+"buffer_months": 0.0,
+"debt_income": 0.1812724514959907
+},
+"cluster": 2,
+"distance": 1.5674305091774852,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0965052985830404,
+"buffer_months": 12.80185732509035,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.9950235751083012,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.01890518239706296,
+"buffer_months": 19.09929289160178,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.2408135000438896,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5111784539932667,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.905201752782402,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.07380984926003142,
+"buffer_months": 25.6975398117916,
+"debt_income": 4.680544793054289
+},
+"cluster": 1,
+"distance": 1.742093687952923,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.22278231905483503,
+"buffer_months": 6.848601676573676,
+"debt_income": 9.197376525620435
+},
+"cluster": 1,
+"distance": 1.4624462673722942,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.3281458047781365,
+"buffer_months": 15.418850097270125,
+"debt_income": 8.639209763660435
+},
+"cluster": 1,
+"distance": 2.0639385733598137,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.4406189463500598,
+"buffer_months": 24.89451154328608,
+"debt_income": 2.10818814916126
+},
+"cluster": 1,
+"distance": 1.8847049442445964,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.09906853154974216,
+"buffer_months": 43.13036874269103,
+"debt_income": 10.478380893503939
+},
+"cluster": 1,
+"distance": 2.473542317133941,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.32841005010456525,
+"buffer_months": 27.893564913168003,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.864116756784245,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.709325498176027,
+"buffer_months": 41.71627635780507,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.466204316836259,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.8698984173321644,
+"buffer_months": 0.0,
+"debt_income": 7.259233146206629
+},
+"cluster": 1,
+"distance": 2.6625120047211968,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.315366315645683,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0363637771409369,
+"buffer_months": 22.076420321088136,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.2784854370386283,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.5559049532608258,
+"buffer_months": 56.19219758051221,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.0393126776760662,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.4852520760415642,
+"buffer_months": 0.0,
+"debt_income": 1.4260626101879383
+},
+"cluster": 2,
+"distance": 1.7236511007683457,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.6745694390478651,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.9595960042508209,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.776796578892347,
+"buffer_months": 53.688903497082606,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.6918430045087054,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.3750304521284389,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 0.967588774058062,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.7575771908621549,
+"buffer_months": 32.958917007953616,
+"debt_income": 10.282072314372257
+},
+"cluster": 1,
+"distance": 2.583028319108885,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3524995814092469,
+"buffer_months": 0.0,
+"debt_income": 5.517569155526305
+},
+"cluster": 1,
+"distance": 1.9593256331609294,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.4239161419914863,
+"buffer_months": 0.0,
+"debt_income": 6.984634004334257
+},
+"cluster": 1,
+"distance": 1.8380547489668142,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.7206579652522627,
+"buffer_months": 0.0,
+"debt_income": 0.6875505730141453
+},
+"cluster": 0,
+"distance": 0.6989810647442561,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.28881026926430753,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.0511347776964395,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.021713371359309397,
+"buffer_months": 0.0,
+"debt_income": 0.1526206990213934
+},
+"cluster": 2,
+"distance": 1.0930803708670307,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.0164037999448756,
+"buffer_months": 21.720150990160235,
+"debt_income": 6.598904874979006
+},
+"cluster": 1,
+"distance": 2.366221773309403,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.22002349503341012,
+"buffer_months": 0.0,
+"debt_income": 3.4782697458872835
+},
+"cluster": 1,
+"distance": 0.9441459717143474,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.28220894831453,
+"buffer_months": 0.0,
+"debt_income": 7.177692688513764
+},
+"cluster": 1,
+"distance": 2.1007789740385254,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.3667773391681857,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.6715111990860365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.03218317474799148,
+"buffer_months": 57.07992164102608,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.4728813169291448,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.03378477744172703,
+"buffer_months": 0.0,
+"debt_income": 5.65062526544793
+},
+"cluster": 1,
+"distance": 1.1734073411454247,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.5364151206380878,
+"buffer_months": 0.0,
+"debt_income": 3.389993373849081
+},
+"cluster": 1,
+"distance": 1.833677449313993,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.1815202559438809,
+"buffer_months": 49.82399376502807,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.77071666223601,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.02351206931098737,
+"buffer_months": 30.537558741865148,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.1949000571654367,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -1.3351890446489403,
+"buffer_months": 57.909068504217494,
+"debt_income": 3.6356231093919846
+},
+"cluster": 1,
+"distance": 2.786766383507073,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -1.180334582718446,
+"buffer_months": 53.14046703668046,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 2.8122176347908456,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": -0.25369454123415336,
+"buffer_months": 14.809156564516751,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.597970716961365,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": 0.7884119544208428,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 0,
+"distance": 1.0711354142620892,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.2701799989490272,
+"buffer_months": 59.368966489045704,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.9026594683787592,
+"ood": true
+},
+{
+"raw": {
+"surplus_ratio": 0.7859077338211291,
+"buffer_months": 23.930954739950113,
+"debt_income": 0.0
+},
+"cluster": 3,
+"distance": 1.0223189507094594,
+"ood": false
+},
+{
+"raw": {
+"surplus_ratio": -0.6997790310344457,
+"buffer_months": 0.0,
+"debt_income": 0.0
+},
+"cluster": 2,
+"distance": 1.3322382707919755,
+"ood": false
+}
+]

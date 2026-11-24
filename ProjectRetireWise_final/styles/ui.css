@@ -1,0 +1,561 @@
+/* =========================================================
+   มาตรฐาน UI ของทั้งเว็บ (โหลดเป็นไฟล์สุดท้าย จึงทับสไตล์เดิม)
+   1. ขนาดตัวอักษรและน้ำหนัก
+   2. ช่องกรอกข้อมูล
+   3. ข้อความแจ้งเตือนเมื่อกรอกไม่ถูก
+   4. ลูกศรเปิด/ปิดหัวข้อ
+   ========================================================= */
+
+:root {
+  --ui-text: #2f2c28;
+  --ui-muted: #6f695f;
+  --ui-border: #ddd5c8;
+  --ui-focus: #c4973f;
+  --ui-error: #c2410c;
+  --ui-input-height: 48px;
+}
+
+/* ---------- 1. ขนาดตัวอักษร ----------
+   หัวข้อหลักของหน้า   32px ตัวหนา
+   หัวข้อส่วน           24px ตัวหนา
+   หัวข้อการ์ด          20px ตัวหนา
+   หัวข้อย่อย           16px กึ่งหนา
+   ชื่อช่องกรอก         14px กึ่งหนา
+   ข้อความอธิบาย        14px ปกติ / คำแนะนำใต้ช่อง 13px ปกติ */
+
+#content h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#content h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#content .result-block-head h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+#content h2.hero-title {
+  font-size: 32px;
+  font-weight: 700;
+}
+#content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#content .card-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+#content h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+#content .field > label,
+#content legend,
+#content .scope-choice legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+#content p {
+  font-weight: 400;
+}
+#content .hint,
+#content .field .hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+#content .rw-mode-option b {
+  font-size: 15px;
+  font-weight: 600;
+}
+#content .rw-mode-option small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+
+/* ---------- 2. ช่องกรอกข้อมูล: สูง ขอบ และตัวอักษรเท่ากันทุกช่อง ---------- */
+
+#content .input,
+#content select {
+  height: var(--ui-input-height) !important;
+  min-height: var(--ui-input-height) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+#content .input {
+  display: flex;
+  align-items: center;
+  padding: 0 14px !important;
+}
+#content .input input {
+  height: 100% !important;
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--ui-text);
+  box-shadow: none !important;
+  outline: none !important;
+}
+#content .input span {
+  font-size: 13px !important;
+  color: var(--ui-muted);
+  white-space: nowrap;
+  margin-left: 8px;
+}
+#content select {
+  padding: 0 12px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--ui-text);
+}
+#content .input:focus-within,
+#content select:focus {
+  border-color: var(--ui-focus) !important;
+  box-shadow: 0 0 0 3px rgba(196, 151, 63, 0.18) !important;
+}
+
+/* ---------- 3. แจ้งเตือนเมื่อกรอกไม่ถูก (แบบ shadcn) ----------
+   ไม่ระบายทั้งการ์ด: เปลี่ยนเฉพาะชื่อช่อง ขอบช่อง และมีข้อความสั้นๆ ใต้ช่อง */
+
+#content .field.has-error {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+#content .has-error > label {
+  color: var(--ui-error);
+}
+#content .has-error .input,
+#content .has-error select,
+#content .input[aria-invalid='true'],
+#content select[aria-invalid='true'] {
+  border: 1px solid var(--ui-error) !important;
+  background: #fff !important;
+}
+#content .has-error .input:focus-within,
+#content .has-error select:focus {
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15) !important;
+}
+#content .has-error .input input,
+#content input[aria-invalid='true'] {
+  border: 0 !important;
+  background: transparent !important;
+}
+#content .error {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-error);
+  margin-top: 6px;
+}
+
+/* ---------- 4. ลูกศรเปิด/ปิดหัวข้อ: ใช้ ">" แบบเดียวกันทุกจุด หมุนลงเมื่อเปิด ---------- */
+
+#content details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+#content details > summary::-webkit-details-marker {
+  display: none;
+}
+#content details:not(.rw-property-menu) > summary::before {
+  content: '' !important;
+  display: inline-block !important;
+  position: static !important;
+  flex: 0 0 auto;
+  width: 7px !important;
+  height: 7px !important;
+  margin: 0 12px 2px 2px !important;
+  padding: 0 !important;
+  border: solid currentColor !important;
+  border-width: 0 2px 2px 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  opacity: 0.6;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  vertical-align: middle;
+}
+#content details[open]:not(.rw-property-menu) > summary::before {
+  transform: rotate(45deg);
+  margin-bottom: 5px !important;
+}
+
+/* กล่องสรุปจุดที่ต้องแก้ด้านบนฟอร์ม: พื้นขาว ขอบแดงอ่อน ไม่ระบายทั้งกล่อง */
+#content .error-summary {
+  background: #fff !important;
+  border: 1px solid #f2c9b8 !important;
+  border-left: 4px solid var(--ui-error) !important;
+  border-radius: 10px !important;
+  color: var(--ui-text) !important;
+}
+
+/* ซ่อนปุ่มลูกศรขึ้น-ลงของช่องตัวเลข ให้ทุกช่องหน้าตาเหมือนกัน */
+#content input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+#content input[type='number']::-webkit-outer-spin-button,
+#content input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ค่าเฉลี่ย สสช. ใต้แถวรายเดือน เมื่อเลือกกรอกตามหมวด สสช. */
+
+.compact-monthly .ses-row-hint {
+  grid-column: 1 / -1;
+  margin: -4px 0 0 8px;
+  font-size: 12px;
+  color: #8a6a3f;
+}
+
+/* ปุ่มเพิ่มรายการค่าใช้จ่าย ใช้ component เดียวกับปุ่มเพิ่มทรัพย์สิน จัดตัวเลือกเป็น 2 คอลัมน์ */
+.rw-monthly-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 400px;
+}
+@media (max-width: 560px) {
+  .rw-monthly-options {
+    grid-template-columns: 1fr;
+    width: 240px;
+  }
+}
+
+/* ส่วนแรกของการ์ด (รายรับต่อเดือน) ไม่ต้องมีเส้นคั่นด้านบน หลังเอาหัวข้อการ์ดที่ซ้ำออก */
+.merged-card > :first-child {
+  border-top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ช่องบังคับกรอก: * สีแดงหลังชื่อช่อง และบรรทัดอธิบายใต้หัวขั้น */
+.req {
+  color: #c0392b;
+  font-weight: 700;
+  margin-left: 3px;
+}
+.req-legend {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6b6556;
+}
+.req-legend .req {
+  margin: 0 2px 0 0;
+}
+
+/* สมาชิกในบ้าน (ขั้น 1 เมื่อเลือกแผนครัวเรือน) */
+.household-members {
+  margin-top: 18px;
+}
+.household-members h2 small {
+  font-weight: 400;
+  font-size: 14px;
+  color: #686868;
+}
+.member-block {
+  margin-top: 14px;
+}
+.member-block h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.member-row {
+  margin-bottom: 10px;
+}
+.member-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6b6556;
+}
+.member-note .button {
+  margin-left: 6px;
+}
+.member-generated {
+  border: 1px dashed #d8cdb8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0 12px;
+  font-size: 14px;
+  background: #fbf8f2;
+}
+.member-generated ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+@media (max-width: 760px) {
+  .member-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== หลังเกษียณ: ขั้นย่อยแบบมีหมายเลข ===== */
+.exp-step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid #eee6d8;
+}
+.exp-step:first-of-type {
+  border-top: 0;
+}
+.exp-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f3e7c9;
+  color: #7a5b1e;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.exp-body > h3 {
+  margin: 2px 0 4px;
+  font-size: 17px;
+}
+.exp-body > h3 small {
+  font-weight: 400;
+  color: #686868;
+  font-size: 14px;
+}
+.exp-body .health-panel,
+.exp-body .rw-repeat-section {
+  margin-top: 12px;
+}
+
+/* ===== เลือกสายอาชีพ ===== */
+.career-picker {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.career-picker legend {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.career-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.career-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid #e3d9c6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: #fff;
+}
+.career-option.is-selected {
+  border-color: #c6aa68;
+  background: #fbf4e4;
+  box-shadow: 0 0 0 1px #c6aa68 inset;
+}
+.career-option span {
+  display: grid;
+  gap: 2px;
+}
+.career-option small {
+  color: #686868;
+  font-size: 13px;
+}
+.career-cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.career-card {
+  border: 1px solid #e3d9c6;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fffdf9;
+}
+.career-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.career-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.career-result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #eceff3;
+  color: #385888;
+  font-size: 15px;
+}
+.career-sources ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.career-note {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .career-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ขั้น 1: เลือกสายงาน / ขั้น 2: เงินสมทบ / ตั้งค่าเพิ่มเติมรายแถว */
+.career-step1 {
+  margin-top: 18px;
+}
+.employer-section h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.career-current {
+  margin: 0 0 4px;
+}
+
+.ses-region {
+  max-width: 420px;
+  margin: 8px 0;
+}
+.household-members h3 small {
+  font-weight: 400;
+  color: #686868;
+  font-size: 14px;
+}
+
+/* ปุ่มสำรองแผนบนหัวเว็บซ่อนเมื่อยังไม่มีแผน */
+#header-export[hidden] {
+  display: none;
+}
+
+/* ปุ่มลบรายการ (×) ให้ใหญ่พอแตะบนมือถือ */
+.row-remove,
+.compact-monthly .row-remove {
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  color: #686868;
+  border-radius: 8px;
+}
+
+/* ช่องจำนวนเงินแสดงจุลภาค ตัวเลขกว้างเท่ากันอ่านง่าย */
+#content input.money-input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* หมายเลขข้อ 3 (ส่งเงินให้สมาชิก) อยู่บรรทัดเดียวกับหัวข้อเหมือนข้อ 1 และ 2 */
+.exp-body > .household-members {
+  margin-top: 0;
+}
+.exp-body > .household-members > h3 {
+  margin: 2px 0 4px;
+  font-size: 17px;
+}
+
+/* เลือกสายงานไม่ครบ */
+.career-picker.has-error {
+  border-color: #c2410c;
+}
+.career-picker > .error {
+  margin-top: 8px;
+}
+.student-fields {
+  margin-top: 14px;
+}
+.student-compare {
+  margin: 10px 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+.student-compare li {
+  margin-bottom: 4px;
+}
+
+/* หน้าแผนของฉัน: ปุ่มสร้างแผน 2 แบบ */
+.plans-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.quick-tag {
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+/* แบบฟอร์มแผนเกษียณแบบเบื้องต้น */
+.quick-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.quick-form .form-card {
+  padding: 24px;
+}
+.quick-grid {
+  grid-template-columns: 1fr;
+}
+.quick-defaults {
+  margin: 8px 0 18px;
+}
+.quick-defaults-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #282828;
+}
+.quick-note-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.quick-note-head p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #282828;
+}
+
+/* จอแคบ: แถวหัวเว็บไม่บีบจนข้อความตกบรรทัด */
+@media (max-width: 560px) {
+  header .tag.neutral {
+    display: none;
+  }
+  #header-export {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* การ์ดกลุ่มพฤติกรรม: กลุ่มทั้ง 4 แสดงก่อนตัวเลขเทียบกับกลุ่ม */
+.bh2-groups {
+  margin: 16px 0 20px;
+}
+.bh2-groups .bh-group-grid {
+  margin-top: 12px;
+}

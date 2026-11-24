@@ -1,0 +1,8 @@
+{
+  "name": "retirewise",
+  "private": true,
+  "description": "RetireWise — ระบบช่วยวางแผนการเงินเพื่อการเกษียณ (เว็บไฟล์ static ไม่ต้อง build)",
+  "scripts": {
+    "test": "node tests/run_all.cjs"
+  }
+}
