@@ -38,7 +38,8 @@ function methodFormula() {
     ['n / m', 'จำนวนงวดถึงวันเกษียณ / หลังเกษียณ'],
     ['S<sub>0</sub> / PMT', 'เงินออมปัจจุบัน / เงินออมต่องวด'],
     ['F<sub>req</sub> / F<sub>have</sub>', 'เงินที่ต้องมี / เงินที่คาดว่าจะมี ณ วันเกษียณ'],
-    ['PMT<sub>add</sub> / N', 'เงินที่ต้องออมเพิ่มต่อเดือน / จำนวนเดือนถึงวันเกษียณ'],
+    ['PMT<sub>add</sub> / s', 'เงินที่ต้องออมเพิ่มต่อเดือน / เงินออมเพิ่มขึ้นต่อปี'],
+    ['PMT<sub>k</sub> / U', 'เงินออมงวดที่ k / มูลค่า ณ วันเกษียณของเงินออมเดือนละ 1 บาท'],
     ['B<sub>t</sub> / W<sub>t</sub>', 'เงินคงเหลือต้นงวด / ค่าใช้จ่ายงวดนั้นหลังหักรายได้']
   ];
   return (
@@ -48,9 +49,11 @@ function methodFormula() {
       ['1', 'ค่าใช้จ่าย ณ วันเกษียณ', 'E<sub>R</sub> = E<sub>0</sub> × (1 + π)<sup>n</sup>'],
       ['2', 'ผลตอบแทนแท้จริงหลังเกษียณ', 'i = (1 + r<sub>post</sub>) ÷ (1 + π) − 1'],
       ['3', 'เงินที่ต้องมี ณ วันเกษียณ', 'F<sub>req</sub> = E<sub>R</sub> × (1 + i) × [1 − (1 + i)<sup>−m</sup>] ÷ i'],
-      ['4', 'เงินที่คาดว่าจะมี ณ วันเกษียณ', 'F<sub>have</sub> = S<sub>0</sub> × (1 + r<sub>pre</sub>)<sup>n</sup> + PMT × [(1 + r<sub>pre</sub>)<sup>n</sup> − 1] ÷ r<sub>pre</sub>'],
+      ['4', 'เงินที่คาดว่าจะมี ณ วันเกษียณ', 'F<sub>have</sub> = S<sub>0</sub> × (1 + r<sub>pre</sub>)<sup>n</sup> + Σ<sub>k=1…n</sub> PMT<sub>k</sub> × (1 + r<sub>pre</sub>)<sup>n−k</sup>' +
+        '<small>PMT<sub>k</sub> = PMT × (1 + s)<sup>⌊(k−1)/12⌋</sup> · ถ้า s = 0 จะได้ PMT × [(1 + r<sub>pre</sub>)<sup>n</sup> − 1] ÷ r<sub>pre</sub></small>'],
       ['5', 'สัดส่วนความพร้อม', 'ความพร้อม (%) = F<sub>have</sub> ÷ F<sub>req</sub> × 100'],
-      ['6', 'เงินที่ต้องออมเพิ่มต่อเดือน', 'PMT<sub>add</sub> = (F<sub>req</sub> − F<sub>have</sub>) ÷ {[(1 + r<sub>m</sub>)<sup>N</sup> − 1] ÷ r<sub>m</sub>}'],
+      ['6', 'เงินที่ต้องออมเพิ่มต่อเดือน', 'PMT<sub>add</sub> = (F<sub>req</sub> − F<sub>have</sub>) ÷ U' +
+        '<small>U = Σ<sub>k=1…n</sub> (1 + s)<sup>⌊(k−1)/12⌋</sup> × (1 + r<sub>pre</sub>)<sup>n−k</sup> · ถ้า s = 0 จะได้ U = [(1 + r<sub>pre</sub>)<sup>n</sup> − 1] ÷ r<sub>pre</sub></small>'],
       ['7', 'เงินคงเหลือหลังเกษียณ', 'B<sub>t+1</sub> = (B<sub>t</sub> − W<sub>t</sub>) × (1 + r<sub>post</sub>)'],
       ['8', 'อัตรารายเดือน', 'r<sub>m</sub> = (1 + r)<sup>1/12</sup> − 1']
     ]
@@ -58,17 +61,18 @@ function methodFormula() {
       .join('') +
     `</div>` +
     `<dl class="mp-vars">${vars.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` +
-    `<p class="mp-note">อายุที่เงินคงเหลือ B<sub>t</sub> ไม่พอจ่าย W<sub>t</sub> เป็นครั้งแรก คืออายุที่เงินออมหมด</p>` +
+    `<p class="mp-note">อายุที่เงินคงเหลือ B<sub>t</sub> ไม่พอจ่าย W<sub>t</sub> เป็นครั้งแรก คืออายุที่เงินออมหมด · n, m นับเป็นเดือน และใช้อัตรารายเดือนจากสมการ (8) ทุกสมการ</p>` +
+    `<p class="mp-note">ที่มาของสูตร: (1) มูลค่าในอนาคต · (2) สมการฟิชเชอร์ (Fisher, 1930) · (3) มูลค่าปัจจุบันของเงินงวดต้นงวด (annuity due) · (4) มูลค่าในอนาคตของเงินงวด และเงินงวดที่เพิ่มขึ้น (growing annuity) · (6) เงินงวดสะสมทุน (sinking fund) · (8) อัตราผลตอบแทนต่องวด · อ้างอิงตำรา Brealey, Myers &amp; Allen, <i>Principles of Corporate Finance</i></p>` +
     `<details class="mp-more"><summary>ตัวอย่างแทนค่า</summary>` +
-    `<p>อายุ 30 ปี เกษียณ 60 ปี ใช้เงินถึง 85 ปี · E<sub>0</sub> = 20,000 บาท/เดือน · π = 3% · r<sub>pre</sub> = 5% · r<sub>post</sub> = 4% · S<sub>0</sub> = 100,000 บาท · PMT = 5,000 บาท/เดือน</p>` +
+    `<p>อายุ 30 ปี เกษียณ 60 ปี ใช้เงินถึง 85 ปี · E<sub>0</sub> = 20,000 บาท/เดือน · π = 3% · r<sub>pre</sub> = 5% · r<sub>post</sub> = 4% · S<sub>0</sub> = 100,000 บาท · PMT = 5,000 บาท/เดือน · s = 0</p>` +
     `<ul class="mp-result"><li>E<sub>R</sub> ≈ 48,545 บาท/เดือน</li><li>F<sub>req</sub> ≈ 12,943,349 บาท</li><li>F<sub>have</sub> ≈ 4,509,074 บาท</li>` +
     `<li>ความพร้อม ≈ 34.84%</li><li>PMT<sub>add</sub> ≈ 10,344 บาท/เดือน</li><li>เงินออมหมดเมื่ออายุ 68 ปี</li></ul></details>` +
     `<details class="mp-more"><summary>สูตรรายเดือนที่ใช้จำลองในระบบ</summary>` +
     `<div class="mp-eq-block">g<sub>m</sub> = (1 + r)<sup>1/12</sup>` +
-    `<br>ก่อนเกษียณ: B<sub>m+1</sub> = (B<sub>m</sub> + L<sub>m</sub>) × g<sub>m</sub> + C<sub>m</sub> + M<sub>m</sub>` +
+    `<br>ก่อนเกษียณ: B<sub>m+1</sub> = max(0, (B<sub>m</sub> + L<sub>m</sub>) × g<sub>m</sub> + C<sub>m</sub> + M<sub>m</sub> + I<sub>m</sub> − E<sub>m</sub>)` +
     `<br>หลังเกษียณ: B<sub>m+1</sub> = max(0, B<sub>m</sub> + L<sub>m</sub> + I<sub>m</sub> − E<sub>m</sub>) × g<sub>m</sub>` +
-    `<br>เงินที่ต้องมี: Q<sub>m</sub> = max(0, (Q<sub>m+1</sub> + E<sub>m</sub> − I<sub>m</sub>) ÷ g<sub>m</sub> − L<sub>m</sub>)</div>` +
-    `<p>C = เงินออมต่อเดือน · M = นายจ้างสมทบ · I = รายได้หลังเกษียณ · L = เงินก้อน · E = ค่าใช้จ่ายของเดือน · เงินที่ต้องมีคำนวณย้อนทีละเดือนจากอายุสิ้นสุดแผนถึงวันเกษียณ</p>` +
+    `<br>เงินที่ต้องมี: Q<sub>m</sub> = max(0, Q<sub>m+1</sub> ÷ g<sub>m</sub> + E<sub>m</sub> − I<sub>m</sub> − L<sub>m</sub>)</div>` +
+    `<p>C = เงินออมต่อเดือน · M = นายจ้างสมทบ · I = รายได้ · L = เงินก้อน · E = ค่าใช้จ่ายของเดือน · เงินที่ต้องมีคือสมการ (3) คำนวณย้อนทีละเดือนจากอายุสิ้นสุดแผนถึงวันเกษียณ เพื่อรองรับรายรับรายจ่ายที่ไม่คงที่ ถ้าไม่มีรายการอื่นจะได้ผลเท่าสมการ (3) พอดี</p>` +
     `<p>เงินออมต่อเดือนที่ต้องการ คือยอดน้อยที่สุดที่ทำให้ไม่มีเดือนใดเงินไม่พอ และเงินปลายแผนถึงเป้าหมาย</p></details>` +
     `</section>`
   );

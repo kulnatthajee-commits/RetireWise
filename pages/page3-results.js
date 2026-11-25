@@ -577,24 +577,81 @@ function stat(tone, label, value, note) {
   return `<div class="rw-stat ${tone}"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
 }
 
-// วิธีคิดตัวเลข เปิดดูเมื่อต้องการ (แทนกล่องสูตรที่ลอยทับเนื้อหา)
+// วิธีคิดตัวเลข เปิดดูเมื่อต้องการ ใช้สมการเดียวกับหน้า "สูตรและแหล่งอ้างอิง" พร้อมแทนค่าจากแผนนี้
+// แยกค่าออกเป็นส่วนตามสมการ (3) (4) (6) ส่วนรายการอื่นในแผนแสดงเป็นยอดปรับ เพื่อให้ผลรวมเท่ากับตัวเลขที่ระบบคำนวณ
+function formulaParts(p, c) {
+  const b = Finance.buildSchedule(p),
+    s = b.schedule,
+    R = b.R,
+    m = b.N - b.R,
+    step = Number(p.step) / 100;
+  // ผลคูณของผลตอบแทนรายเดือนตั้งแต่เดือน k ถึงเดือนก่อนเกษียณ
+  const growFrom = k => {
+    let g = 1;
+    for (let j = k; j < R; j++) g *= s[j].gross;
+    return g;
+  };
+  // สมการ (4): เงินออมปัจจุบันเติบโตถึงวันเกษียณ + เงินออมแต่ละงวดเติบโตถึงวันเกษียณ
+  const savGrown = Number(p.sav) * growFrom(0);
+  let pmtGrown = 0,
+    U = 0;
+  for (const x of s) {
+    if (x.m >= R || !x.saves) continue;
+    pmtGrown += x.contribution * growFrom(x.m + 1);
+    U += Math.pow(1 + step, Math.floor((x.m - b.S) / 12)) * growFrom(x.m + 1);
+  }
+  // สมการ (1) (2) (3): เงินงวดต้นงวด คิดเป็นรายเดือน
+  const ci = Number(p.costInflation ?? p.inf) / 100,
+    ER = Number(p.exp) * (p.expBasis === 'retire' ? 1 : Math.pow(1 + ci, R / 12)),
+    i = s[R] ? s[R].gross / Math.pow(1 + ci, 1 / 12) - 1 : 0,
+    annuity = Math.abs(i) < 1e-12 ? m : ((1 + i) * (1 - Math.pow(1 + i, -m))) / i,
+    req3 = ER * annuity;
+  // แผนที่มีรายจ่ายก่อนเกษียณ ยอดออมกับผลลัพธ์ไม่เป็นเส้นตรง จึงใช้สมการ (6) แบบปิดไม่ได้
+  const linear = !s.some(x => x.m < R && x.expense > 0);
+  return {
+    savGrown,
+    pmtGrown,
+    haveOther: c.projected - savGrown - pmtGrown,
+    ER,
+    i,
+    m,
+    req3,
+    reqOther: c.required - req3,
+    U,
+    linear
+  };
+}
+
 function formulaDetails(p, c, needed) {
-  const d = RWLedger.metrics(p, c, needed, Finance.buildSchedule(p)),
-    extra = Number.isFinite(needed) ? money(Math.max(0, needed - Number(p.mon))) : '—';
+  const f = formulaParts(p, c),
+    gap = c.required - c.projected,
+    add = Number.isFinite(needed) ? Math.max(0, needed - Number(p.mon)) : null,
+    other = (x, text) => (Math.abs(x) >= 0.5 ? ` ${x < 0 ? '−' : '+'} ${money(Math.abs(x))} <small>(${text})</small>` : '');
   const blocks = [
-    `<b>เงินที่คาดว่าจะสะสมได้ ณ วันเกษียณ</b><div class="math-equation">P = S + ΣC + ΣE + ΣL − ΣX + G</div>` +
-      `<p>S เงินออมปัจจุบัน · C เงินออมต่อเดือน · E นายจ้างสมทบ · L เงินก้อนที่ได้รับ · X รายจ่ายก่อนเกษียณทั้งหมด รวมส่วนที่เงินในแผนจ่ายไม่ได้ · G ผลตอบแทนสุทธิ</p>` +
-      `<div class="math-substitution">${money(d.start)} + ${money(d.saving)} + ${money(d.employer)} + ${money(d.lumps)} − ${money(d.expenses)} + ${money(d.growth)} = <strong>${money(c.projected)} บาท</strong></div>` +
-      (d.prefixShortage > 1e-6
-        ? `<p class="hint">มีรายจ่ายก่อนเกษียณที่เงินในแผนจ่ายไม่ได้ ${money(d.prefixShortage)} บาท ระบบหักออกจากเงินที่คาดว่าจะสะสมได้ ณ วันเกษียณแล้ว เพราะยังต้องหาเงินส่วนนี้มาเพิ่ม (เงินสดคงเหลือจริงในกราฟ ${money(c.cash)} บาท)</p>`
+    `<b>(4) เงินที่คาดว่าจะมี ณ วันเกษียณ</b>` +
+      `<div class="math-equation">F<sub>have</sub> = S<sub>0</sub> × (1 + r<sub>pre</sub>)<sup>n</sup> + Σ PMT<sub>k</sub> × (1 + r<sub>pre</sub>)<sup>n−k</sup></div>` +
+      `<p>S<sub>0</sub> เงินออมปัจจุบัน ${money(p.sav)} บาท · PMT เงินออมต่อเดือน ${money(p.mon)} บาท${Number(p.step) ? ` เพิ่มปีละ ${fmt(p.step, 2)}%` : ''} · r<sub>pre</sub> ${fmt(p.rPre, 2)}% ต่อปี · n ${Math.max(0, (Number(p.ret) - Number(p.cur)) * 12)} เดือน</p>` +
+      `<div class="math-substitution">${money(f.savGrown)} + ${money(f.pmtGrown)}${other(f.haveOther, 'นายจ้างสมทบ เงินก้อน และรายจ่ายก่อนเกษียณ')} = <strong>${money(c.projected)} บาท</strong></div>` +
+      (c.prefixShortage > 1e-6
+        ? `<p class="hint">มีรายจ่ายก่อนเกษียณที่เงินในแผนจ่ายไม่ได้ ${money(c.prefixShortage)} บาท ระบบหักออกแล้ว เพราะยังต้องหาเงินส่วนนี้มาเพิ่ม (เงินสดคงเหลือจริงในกราฟ ${money(c.cash)} บาท)</p>`
         : ''),
-    `<b>เงินที่ต้องมี ณ วันเกษียณ</b><div class="math-equation">Qₘ = max(0, (Qₘ₊₁ + Xₘ − Iₘ) ÷ gₘ − Lₘ)</div>` +
-      `<p>คำนวณย้อนทีละเดือนจากอายุ ${p.end} ถึง ${p.ret} ปี ค่าใช้จ่ายเดือนที่ m = ${money(p.exp)} × (1 + ${fmt(p.inf, 2)}%)<sup>${p.expBasis === 'retire' ? '(m − เดือนที่เกษียณ)/12' : 'm/12'}</sup>${p.expBasis === 'retire' ? ' (ไม่ปรับตามเงินเฟ้อถึงวันเกษียณ)' : ''}</p>` +
-      `<div class="math-substitution">Q ณ วันเกษียณ = <strong>${money(c.required)} บาท</strong></div>`,
-    `<b>${c.gap < 0 ? 'เงินที่ยังขาด' : 'มีเกินเป้าหมาย'}</b><div class="math-equation">${c.gap < 0 ? 'เงินที่ยังขาด = Q − P' : 'ส่วนที่เกิน = P − Q'}</div>` +
-      `<div class="math-substitution">${c.gap < 0 ? money(c.required) + ' − ' + money(c.projected) : money(c.projected) + ' − ' + money(c.required)} = <strong>${money(Math.abs(c.gap))} บาท</strong></div>`,
-    `<b>เงินออมต่อเดือนที่ต้องการ</b><p>เงินออมต่อเดือนที่น้อยที่สุดที่ทำให้เงินออมเพียงพอทุกเดือน และเงินคงเหลือเมื่อสิ้นสุดแผนถึงเป้าหมาย</p>` +
-      `<div class="math-substitution">${Number.isFinite(needed) ? money(needed) + ' บาท/เดือน' : 'ไม่มีช่วงออมหรือเกินขอบเขต'} · เพิ่มจากตอนนี้ ${extra} บาท/เดือน</div>`
+    `<b>(3) เงินที่ต้องมี ณ วันเกษียณ</b>` +
+      `<div class="math-equation">F<sub>req</sub> = E<sub>R</sub> × (1 + i) × [1 − (1 + i)<sup>−m</sup>] ÷ i</div>` +
+      `<p>E<sub>R</sub> ค่าใช้จ่ายเดือนแรกหลังเกษียณ ${money(f.ER)} บาท${p.expBasis === 'retire' ? ' (ไม่ปรับตามเงินเฟ้อถึงวันเกษียณ)' : ` = ${money(p.exp)} × (1 + ${fmt(p.costInflation ?? p.inf, 2)}%)<sup>n</sup>`} · i ผลตอบแทนแท้จริง ${fmt(f.i * 100, 4)}% ต่อเดือน · m ${f.m} เดือน</p>` +
+      `<div class="math-substitution">${money(f.req3)}${other(f.reqOther, 'รายได้ เงินก้อน รายจ่ายอื่น และเงินคงเหลือเป้าหมายหลังเกษียณ')} = <strong>${money(c.required)} บาท</strong></div>`,
+    `<b>${gap > 0 ? 'เงินที่ยังขาด' : 'มีเกินเป้าหมาย'}</b>` +
+      `<div class="math-equation">${gap > 0 ? 'เงินที่ยังขาด = F<sub>req</sub> − F<sub>have</sub>' : 'ส่วนที่เกิน = F<sub>have</sub> − F<sub>req</sub>'}</div>` +
+      `<p>(5) ความพร้อม = F<sub>have</sub> ÷ F<sub>req</sub> × 100 = ${c.coverage === null ? '—' : fmt(c.coverage, 2) + '%'}</p>` +
+      `<div class="math-substitution">${gap > 0 ? money(c.required) + ' − ' + money(c.projected) : money(c.projected) + ' − ' + money(c.required)} = <strong>${money(Math.abs(gap))} บาท</strong></div>`,
+    `<b>(6) เงินที่ต้องออมเพิ่มต่อเดือน</b>` +
+      (add === null
+        ? `<p>แผนนี้ไม่มีช่วงออมก่อนเกษียณ หรือยอดที่ต้องออมเกินขอบเขตที่ระบบรองรับ</p>`
+        : f.linear && f.U > 0
+          ? `<div class="math-equation">PMT<sub>add</sub> = (F<sub>req</sub> − F<sub>have</sub>) ÷ U</div>` +
+            `<p>U มูลค่า ณ วันเกษียณของเงินออมเดือนละ 1 บาท${Number(p.step) ? ` ที่เพิ่มปีละ ${fmt(p.step, 2)}%` : ''} = ${fmt(f.U, 2)}</p>` +
+            `<div class="math-substitution">${gap > 0 ? `(${money(c.required)} − ${money(c.projected)}) ÷ ${fmt(f.U, 2)} = ` : 'เงินออมเดิมเพียงพอแล้ว · '}<strong>${money(add)} บาท/เดือน</strong> · รวมเป็นเงินออม ${money(Number(p.mon) + add)} บาท/เดือน</div>`
+          : `<p>แผนนี้มีรายจ่ายก่อนเกษียณ ยอดออมกับผลลัพธ์จึงไม่เป็นสัดส่วนตรง ระบบหาเงินออมต่อเดือนที่น้อยที่สุดที่ทำให้ไม่มีเดือนใดเงินไม่พอแทนสมการ (6)</p>` +
+            `<div class="math-substitution">ต้องออมเพิ่ม <strong>${money(add)} บาท/เดือน</strong> · รวมเป็นเงินออม ${money(Number(p.mon) + add)} บาท/เดือน</div>`)
   ];
   return (
     `<details class="deep-box rw-formulas"><summary>ดูวิธีคิดตัวเลข เกณฑ์ 4 ระดับ และสมมติฐาน</summary>` +
