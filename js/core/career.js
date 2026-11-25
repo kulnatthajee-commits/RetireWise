@@ -13,11 +13,11 @@
   const blank = v => v === '' || v === null || v === undefined || String(v).trim() === '';
 
   const PATHS = [
-    { key: 'private', label: 'พนักงานบริษัท / ลูกจ้างเอกชน', sub: 'ประกันสังคม มาตรา 33 · กองทุนสำรองเลี้ยงชีพ (ถ้ามี)' },
-    { key: 'gov_gpf', label: 'ข้าราชการ (สมาชิก กบข.)', sub: 'บำนาญข้าราชการ · เงินสมทบจากรัฐ' },
-    { key: 'gov_old', label: 'ข้าราชการ (ไม่ได้เป็นสมาชิก กบข.)', sub: 'บำนาญข้าราชการสูตรเดิม' },
-    { key: 'self39', label: 'เคยทำงานประจำ แล้วส่งประกันสังคมต่อเอง', sub: 'ประกันสังคม มาตรา 39' },
-    { key: 'freelance', label: 'อาชีพอิสระ / ฟรีแลนซ์ / ค้าขาย', sub: 'ประกันสังคม มาตรา 40 · กอช.' },
+    { key: 'private', label: 'พนักงานบริษัท / ลูกจ้างเอกชน', sub: 'สลิปเงินเดือนมีหัก "ประกันสังคม" ทุกเดือน (มาตรา 33)' },
+    { key: 'gov_gpf', label: 'ข้าราชการ (สมาชิก กบข.)', sub: 'บรรจุตั้งแต่ 27 มี.ค. 2540 เป็นสมาชิก กบข. ทุกคน · ถ้าไม่แน่ใจเลือกข้อนี้' },
+    { key: 'gov_old', label: 'ข้าราชการ (ไม่ได้เป็นสมาชิก กบข.)', sub: 'บรรจุก่อน 27 มี.ค. 2540 และเลือกไม่สมัคร กบข. · ใช้บำนาญสูตรเดิม' },
+    { key: 'self39', label: 'เคยทำงานประจำ แล้วส่งประกันสังคมต่อเอง', sub: 'ลาออกจากงานประจำแล้ว จ่ายประกันสังคมเองทุกเดือน (มาตรา 39)' },
+    { key: 'freelance', label: 'อาชีพอิสระ / ฟรีแลนซ์ / ค้าขาย', sub: 'ไม่มีนายจ้าง · สมัครประกันสังคมมาตรา 40 หรือ กอช. เองได้' },
     { key: 'student', label: 'ยังเรียนอยู่ / ยังไม่ได้เริ่มทำงาน', sub: 'เลือกสายงานที่คาดว่าจะทำ หรือยังไม่ทราบก็ได้' },
     { key: 'none', label: 'ไม่มีสวัสดิการเกษียณ', sub: 'นับเฉพาะเบี้ยยังชีพผู้สูงอายุ ถ้าไม่แน่ใจเลือกข้อนี้ได้' }
   ];
@@ -41,7 +41,12 @@
     sso: [
       ['กรมประชาสัมพันธ์: ประกันสังคมแนะวิธีคำนวณบำนาญชราภาพ (20% + 1.5% ต่อทุก 12 เดือนที่เกิน 180 เดือน)', 'https://www.prd.go.th/th/content/category/detail/id/31/iid/303450'],
       ['ประชาชาติธุรกิจ: ราชกิจจานุเบกษาประกาศกฎกระทรวงเพดานค่าจ้าง ม.33 พ.ศ. 2568 (17,500 / 20,000 / 23,000 บาท)', 'https://www.prachachat.net/sd-plus/sdplus-hr/news-1936370'],
+      ['KTC: เพดานค่าจ้างใหม่ 2569 และตัวอย่างคำนวณบำนาญ 17,500 × 27.5%', 'https://www.ktc.co.th/article/knowledge/age-range-retirement-funds'],
+      ['กรุงศรี The Coach (ต.ค. 2569): สูตรเดิมเฉลี่ย 60 เดือน เทียบสูตร CARE', 'https://www.krungsri.com/th/krungsri-the-coach/life/retirement/calculate-money-social-security-retire'],
+      ['กสิกรไทย K-Wealth: สูตร CARE ใครได้เพิ่ม ใครได้ลด', 'https://www.kasikornbank.com/th/kwealth/Pages/a747-t4-hyb-new-criteria-social-security-retirement-pension-kgth.aspx'],
+      ['ไทยรัฐ: ครม. อนุมัติหลักการร่างกฎกระทรวงสูตร CARE 14 ก.ค. 2569 (มีผลหลังประกาศราชกิจจาฯ 180 วัน)', 'https://www.thairath.co.th/news/politic/2946249'],
       ['กรมประชาสัมพันธ์: ครม. เห็นชอบสูตร CARE (ยังไม่มีผลบังคับใช้)', 'https://region3.prd.go.th/th/content/category/detail/id/2438/iid/521961'],
+      ['ไทยพีบีเอส Policy Watch: ผลประโยชน์ตอบแทนบำเหน็จชราภาพ ม.33/39 ปี 2568 = 2.97% ต่อปี', 'https://policywatch.thaipbs.or.th/article/life-283'],
       ['ฐานเศรษฐกิจ: สูตรบำนาญชราภาพ ม.33', 'https://www.thansettakij.com/business/economy/615918'],
       ['ไทยรัฐ: ส่ง 12–179 เดือน ได้บำเหน็จเท่าเงินสมทบชราภาพของลูกจ้างและนายจ้าง', 'https://www.thairath.co.th/money/economics/thai_economics/2495866'],
       ['PPTV: เงินชราภาพคิดเป็น 3% ของค่าจ้างที่ส่งเงินสมทบ', 'https://www.pptvhd36.com/news/%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1/168768'],
@@ -55,7 +60,8 @@
     gov: [
       ['เดลินิวส์: สมาชิก กบข. ได้รับเงิน 2 ส่วน', 'https://www.dailynews.co.th/news/5085946/'],
       ['กรมส่งเสริมสหกรณ์: วิธีคำนวณบำเหน็จบำนาญ', 'https://www.cpd.go.th/images2/2021/document/earlycpd.pdf'],
-      ['ม.สงขลานครินทร์: ตารางเปรียบเทียบ สมาชิก/ไม่เป็นสมาชิก กบข.', 'https://natres.psu.ac.th/nr/hr/wp-content/uploads/2024/05/ตารางเปรียบเทียบผลประโยขน์.pdf']
+      ['ม.สงขลานครินทร์: ตารางเปรียบเทียบ สมาชิก/ไม่เป็นสมาชิก กบข. และบำเหน็จดำรงชีพ 200,000 / 400,000 / 500,000 บาท', 'https://natres.psu.ac.th/nr/hr/wp-content/uploads/2024/05/ตารางเปรียบเทียบผลประโยขน์.pdf'],
+      ['ไทยพีบีเอส: บำเหน็จดำรงชีพ 15 เท่าของบำนาญ แบ่งรับตามอายุ 60 / 65 / 70 ปี', 'https://www.thaipbs.or.th/now/content/1518']
     ],
     severance: [
       ['KTC: ค่าชดเชยตามอายุงาน 30–400 วัน', 'https://www.ktc.co.th/article/knowledge/salary-man/retire-benefits'],
@@ -65,6 +71,7 @@
       ['ก.ล.ต.: อัตราเงินสะสมและเงินสมทบ 2–15%', 'https://www.sec.or.th/TH/Template3/Articles/2566/280666.pdf']
     ],
     freelance: [
+      ['กอช. (เว็บไซต์ทางการ): รัฐสมทบ 50% / 80% / 100% ตามอายุ รวมไม่เกิน 1,800 บาทต่อปี', 'https://www.nsf.or.th/node/532'],
       ['กรมประชาสัมพันธ์: กอช. ออมได้ไม่เกิน 30,000 บาทต่อปี รัฐสมทบไม่เกิน 1,800 บาทต่อปี', 'https://www.prd.go.th/th/content/category/detail/id/33/iid/530734'],
       ['กรมประชาสัมพันธ์: ประกันสังคม ม.40 สามทางเลือก', 'https://www.prd.go.th/th/content/category/detail/id/31/iid/431017'],
       ['มติชน: ม.40 ทางเลือกที่ 2 บำเหน็จชราภาพ', 'https://www.matichon.co.th/publicize/news_1059683'],
@@ -80,7 +87,7 @@
   function emptyCareer() {
     return {
       path: '',
-      sso: { years: '', wage: '' },
+      sso: { years: '', wage: '', wageMode: '' },
       pvd: false,
       gov: { salary: '', years: '', initial: '', finalSalary: '' },
       m39: { years: '' },
@@ -125,6 +132,14 @@
       w = finite(wage) ? Math.min(Number(wage), cap) : cap;
     return { amount: Math.round(ssoRate(years) * w), wage: w, cap, rate: ssoRate(years) };
   }
+  // ช่องเงินเดือนก่อนเกษียณของ ม.33: 'cap' = เงินเดือนถึงเพดาน (ไม่ต้องกรอก) · 'own' = ต่ำกว่าเพดาน กรอกเอง
+  // แผนเก่าที่ไม่มี wageMode: ถ้ากรอกเงินเดือนไว้ถือว่าเป็น 'own'
+  function ssoWageMode(c) {
+    const m = c?.sso?.wageMode;
+    if (m === 'cap' || m === 'own') return m;
+    return blank(c?.sso?.wage) ? 'cap' : 'own';
+  }
+  const ssoWage = c => (ssoWageMode(c) === 'cap' ? '' : c.sso.wage);
   function sso39Pension(years) {
     return { amount: Math.round(ssoRate(years) * 4800), rate: ssoRate(years) };
   }
@@ -139,6 +154,31 @@
     const s = Number(salary),
       raw = (s * Number(years)) / 50;
     return { amount: Math.round(Math.min(raw, s)), capped: raw > s };
+  }
+  // บำเหน็จดำรงชีพ (ผู้รับบำนาญข้าราชการ): 15 เท่าของบำนาญรายเดือน รวมไม่เกิน 500,000 บาท
+  // แบ่งรับ: อายุต่ำกว่า 65 ไม่เกิน 200,000 · ตั้งแต่ 65 รวมไม่เกิน 400,000 · ตั้งแต่ 70 รวมไม่เกิน 500,000
+  // ไม่ลดบำนาญรายเดือน (หักจากบำเหน็จตกทอดที่ทายาทจะได้) เพดานเป็นยอดเงินจริง จึงคิดจากบำนาญ ณ วันเกษียณ
+  const LIVING_LUMP_STEPS = [
+    [0, 200000],
+    [65, 400000],
+    [70, 500000]
+  ];
+  function livingLump(monthlyPension, retireAge) {
+    const total = Math.min(15 * Number(monthlyPension), 500000);
+    if (!(total > 0)) return [];
+    const out = [];
+    let paid = 0;
+    for (const [age, cap] of LIVING_LUMP_STEPS) {
+      const amount = Math.min(total, cap) - paid;
+      if (amount > 0) {
+        const at = Math.max(age, Number(retireAge));
+        const last = out[out.length - 1];
+        if (last && last.age === at) last.amount += amount;
+        else out.push({ age: at, amount: Math.round(amount) });
+        paid += amount;
+      }
+    }
+    return out;
   }
   // เงินบำเหน็จชราภาพ มาตรา 33 เมื่อส่งไม่ถึง 180 เดือน: เงินสมทบส่วนชราภาพ 3% ของค่าจ้าง
   // ส่ง 12 เดือนขึ้นไปได้ทั้งส่วนของลูกจ้างและนายจ้าง ไม่ถึง 12 เดือนได้เฉพาะส่วนของลูกจ้าง
@@ -223,7 +263,7 @@
     };
     if (c.path === 'private') {
       years('career.sso.years', c.sso.years, 'กรอกจำนวนปีที่ส่งเงินสมทบ');
-      num('career.sso.wage', c.sso.wage, 0, 1e7, '', true);
+      if (ssoWageMode(c) === 'own') num('career.sso.wage', c.sso.wage, 1, 1e7, 'กรอกเงินเดือน หรือเลือกว่าเงินเดือนถึงเพดาน');
     }
     if (c.path === 'gov_gpf' || c.path === 'gov_old') {
       num('career.gov.salary', c.gov.salary, 1, 1e7, 'กรอกเงินเดือนปัจจุบัน');
@@ -290,7 +330,7 @@
         income('sso', 'เงินบำนาญชราภาพ ประกันสังคม มาตรา 33', ssoPension(years, wage, retireYear).amount, ssoAge);
       else lump('sso', 'เงินบำเหน็จชราภาพ ประกันสังคม มาตรา 33 (ประมาณ)', ssoLump(years, wage, retireYear).amount, ssoAge);
     };
-    if (c.path === 'private' && finite(c.sso.years)) sso33(c.sso.years, c.sso.wage);
+    if (c.path === 'private' && finite(c.sso.years)) sso33(c.sso.years, ssoWage(c));
     // ค่าชดเชยเกษียณ: เงินเดือนกรอกเป็นราคาวันนี้ ระบบปรับเงินเฟ้อถึงวันเกษียณ
     if (c.path === 'private' && finite(c.sev.salary) && finite(c.sev.years))
       lump('severance', 'ค่าชดเชยเกษียณ (กฎหมายคุ้มครองแรงงาน)', severancePay(sevSalary(c), c.sev.years).amount, ret, 'today');
@@ -301,7 +341,13 @@
       // ผู้ใช้กรอกเงินเดือนปัจจุบัน บำนาญที่ได้จึงเป็นค่าเงินวันนี้ (basis 'today')
       // สูตรปรับเป็นยอดเงินจริง ณ วันเกษียณด้วยอัตราเงินเฟ้อของแผน
       // รับราชการต่ำกว่า 10 ปี มีสิทธิบำเหน็จเท่านั้น (เงินเดือนสุดท้าย × อายุราชการ)
-      if (Number(c.gov.years) >= 10) income('gov', 'บำนาญข้าราชการ', pension.amount, ret, 'today');
+      if (Number(c.gov.years) >= 10) {
+        income('gov', 'บำนาญข้าราชการ', pension.amount, ret, 'today');
+        // บำเหน็จดำรงชีพ: เพดานเป็นยอดเงินจริง จึงแปลงบำนาญ (ค่าเงินวันนี้) เป็นยอด ณ วันเกษียณด้วยเงินเฟ้อของแผน
+        const inf = Number.isFinite(Number(p.inf)) && p.inf !== '' && p.inf !== null ? Number(p.inf) / 100 : 0;
+        for (const x of livingLump(pension.amount * Math.pow(1 + inf, ret - cur), ret))
+          lump('gov_living', 'บำเหน็จดำรงชีพ (ข้าราชการบำนาญ)', x.amount, x.age);
+      }
       else lump('gov', 'บำเหน็จข้าราชการ', Math.round(govSalary(c) * Number(c.gov.years)), ret, 'today');
       if (c.path === 'gov_gpf' && finite(c.gov.initial))
         lump('gpf', 'เงินประเดิม / เงินชดเชย กบข.', Number(c.gov.initial), ret);
@@ -356,6 +402,8 @@
     ssoAverageCeiling,
     ssoRate,
     ssoPension,
+    ssoWageMode,
+    ssoWage,
     sso39Pension,
     govGpfPension,
     govOldPension,
@@ -363,6 +411,7 @@
     severanceDays,
     severancePay,
     m40Lump,
+    livingLump,
     nsfMatch,
     studentYears,
     elderlyAllowed,

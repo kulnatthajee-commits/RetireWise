@@ -72,6 +72,9 @@ document.addEventListener('input', e => {
       value = null;
     set(state.draft, el.dataset.field, value);
     if (el.dataset.field.endsWith('.customCategory')) refreshMonthlyFilter();
+    // ช่องเงินเดือนก่อนเกษียณ (ไม่บังคับ) แสดงเงินเดือนปัจจุบันเป็นตัวเลขสีจาง
+    const finalOf = { 'career.gov.salary': '#f_career_gov_finalSalary', 'career.sev.salary': '#f_career_sev_finalSalary' }[el.dataset.field];
+    if (finalOf && $(finalOf)) $(finalOf).placeholder = moneyText(value);
     refreshAssetPreview();
     refreshConditionalFields();
     // ขั้นหลังเกษียณ: สร้างแถวจากสายงานและสมาชิกใหม่ เพื่อให้สรุปด้านข้างตรงกับที่กรอก
@@ -108,7 +111,7 @@ document.addEventListener('change', e => {
   if (
     el.dataset.field === 'scope' ||
     /^household\.members\.\d+\.mode$/.test(el.dataset.field) ||
-    ['career.path', 'career.pvd', 'career.elderly'].includes(el.dataset.field)
+    ['career.path', 'career.pvd', 'career.elderly', 'career.sso.wageMode'].includes(el.dataset.field)
   ) {
     const y = scrollY;
     readInputs();

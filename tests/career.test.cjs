@@ -187,3 +187,30 @@ assert.equal(C.nsfMatch(30000, 59, 60), 1800);
   assert.equal(C.careerErrors(p)['career.student.startAge'], undefined);
 }
 console.log('ผ่าน career (เงินก้อนตามสายงาน และสายนักศึกษา)');
+
+// ช่องเงินเดือนก่อนเกษียณ ม.33 แบบเลือก 2 ทาง (ถึงเพดาน / กรอกเอง)
+{
+  const plan = mode => ({ cur: 30, ret: 60, end: 85, career: { path: 'private', sso: { years: 38, wage: 12535, wageMode: mode } } });
+  const ssoAmount = p => C.careerRows(p, 2026).incomes.find(x => x.career === 'sso').amount;
+  const atCap = C.ssoPension(38, '', 2056).amount;
+  assert.equal(ssoAmount(plan('cap')), atCap, 'เลือกถึงเพดาน: ไม่สนเงินเดือนที่ค้างในช่อง');
+  assert.ok(ssoAmount(plan('own')) < atCap, 'เลือกกรอกเอง: ใช้เงินเดือนที่กรอก');
+  assert.equal(C.ssoWageMode({ sso: { wage: '' } }), 'cap', 'แผนเก่าไม่ได้กรอกเงินเดือน = ถึงเพดาน');
+  assert.equal(C.ssoWageMode({ sso: { wage: 15000 } }), 'own', 'แผนเก่ากรอกเงินเดือนไว้ = กรอกเอง');
+  const blankOwn = { cur: 30, ret: 60, end: 85, career: { path: 'private', sso: { years: 38, wage: '', wageMode: 'own' } } };
+  assert.ok(C.careerErrors(blankOwn)['career.sso.wage'], 'เลือกกรอกเองแต่ไม่กรอก ต้องเตือน');
+  assert.ok(!C.careerErrors(plan('cap'))['career.sso.wage'], 'เลือกถึงเพดาน ไม่ต้องกรอก');
+}
+
+// บำเหน็จดำรงชีพ: 15 เท่าของบำนาญ ไม่เกิน 500,000 แบ่งรับตามอายุ 60/65/70
+{
+  assert.deepEqual(C.livingLump(19600, 60), [{ age: 60, amount: 200000 }, { age: 65, amount: 94000 }]);
+  assert.deepEqual(C.livingLump(10000, 60), [{ age: 60, amount: 150000 }]);
+  assert.deepEqual(C.livingLump(40000, 60), [{ age: 60, amount: 200000 }, { age: 65, amount: 200000 }, { age: 70, amount: 100000 }]);
+  assert.deepEqual(C.livingLump(40000, 66), [{ age: 66, amount: 400000 }, { age: 70, amount: 100000 }]);
+  const gov = { cur: 30, ret: 60, end: 85, inf: 0, career: { path: 'gov_gpf', gov: { salary: 28000, years: 38 } } };
+  const living = C.careerRows(gov, 2026).lumps.filter(x => x.career === 'gov_living');
+  assert.equal(living.reduce((s, x) => s + x.amount, 0), 15 * 19600, 'รวมเท่ากับ 15 เท่าของบำนาญ');
+  const short = { ...gov, career: { path: 'gov_gpf', gov: { salary: 28000, years: 8 } } };
+  assert.equal(C.careerRows(short, 2026).lumps.filter(x => x.career === 'gov_living').length, 0, 'ไม่ถึง 10 ปีได้บำเหน็จ ไม่มีบำเหน็จดำรงชีพ');
+}

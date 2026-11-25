@@ -15,8 +15,10 @@ const REQ = { required: true };
 const PLAN = RWPlanning.PLAN; // ช่วงที่สมเหตุสมผลของแผนเกษียณ
 
 function field(path, label, unit = '', hint = '', help = '', options = {}) {
-  FIELD_LABELS[path] = label;
-  if (options.errorKey) FIELD_LABELS[options.errorKey] = label;
+  // ชื่อช่องในสรุปข้อผิดพลาดเป็นข้อความล้วน (ตัดป้าย HTML เช่น "ไม่บังคับ" ออก)
+  const plain = label.replace(/<[^>]*>[^<]*<\/span>|<[^>]*>/g, '').trim();
+  FIELD_LABELS[path] = plain;
+  if (options.errorKey) FIELD_LABELS[options.errorKey] = plain;
   const id = 'f_' + path.replaceAll('.', '_'),
     v = Object.prototype.hasOwnProperty.call(options, 'value')
       ? options.value
@@ -315,8 +317,7 @@ function sesToggle(p, ref) {
 function monthlyForm() {
   const p = state.draft;
   prepareCategories(p);
-  const b = Finance.budget(p),
-    ref = sesReference(p);
+  const ref = sesReference(p);
   return (
     `<section class="monthly-section" id="monthly-list" tabindex="-1"><div class="section-title">` +
     `<span class="section-icon">≋</span><div><h3>จัดสรรเงินรายเดือน</h3><p class="hint">เงินที่ใช้และเงินที่ออมต่อเดือน</p>` +
@@ -448,10 +449,35 @@ function sourceLinks(key, formula = '') {
   }</details>`;
 }
 
+// สำหรับคนที่เพิ่งเริ่มวางแผน: เงินหลังเกษียณมาจาก 3 ทาง
+function careerBasics() {
+  return (
+    `<details class="rw-support-details career-basics"><summary>เพิ่งเริ่มวางแผน? เงินหลังเกษียณมาจากไหน</summary>` +
+    `<ol><li><b>สวัสดิการตามสายงาน</b> เช่น ประกันสังคมหรือบำนาญข้าราชการ ได้จากเงินที่ถูกหักทุกเดือนตอนทำงาน กรอกในส่วนนี้</li>` +
+    `<li><b>เงินที่นายจ้างหรือรัฐช่วยออม</b> เช่น กองทุนสำรองเลี้ยงชีพ (PVD) หรือ กบข. กรอกในขั้นเงินออม</li>` +
+    `<li><b>เงินที่คุณออมเอง</b> เช่น เงินฝาก กองทุน RMF ประกันบำนาญ</li></ol>` +
+    `<p class="hint">ส่วนใหญ่ข้อ 1 และ 2 รวมกันยังไม่พอใช้ ระบบจะบอกว่าต้องออมเองเพิ่มเท่าไร ยิ่งเริ่มเร็ว ยอดที่ต้องออมต่อเดือนยิ่งน้อย</p></details>`
+  );
+}
+
+// หมายเหตุกฎที่กำลังจะเปลี่ยน (ยังไม่มีผลบังคับใช้ ระบบจึงยังไม่นำมาคำนวณ)
+const CARE_NOTE =
+  `<p class="career-pending"><b>อาจมีการเปลี่ยนแปลง:</b> ครม. เห็นชอบสูตร CARE เมื่อ 14 ก.ค. 2569 ซึ่งจะคิดบำนาญจากค่าจ้างเฉลี่ยตลอดการทำงาน (ปรับเป็นค่าเงินปัจจุบัน) แทนเฉลี่ย 5 ปีสุดท้าย ` +
+  `ขณะนี้ยังไม่ประกาศในราชกิจจานุเบกษา ระบบจึงคิดตามสูตรที่ใช้อยู่จริง</p>`;
+
 // คำอธิบายภาษาง่ายว่าสวัสดิการนี้คืออะไร (สูตรย้ายไปไว้ใน "วิธีคิดและที่มา")
 const what = text => `<p class="career-what">${text}</p>`;
 
 const filled = v => v !== '' && v !== null && v !== undefined && Number.isFinite(Number(v));
+
+// กล่องผลลัพธ์แบบแสดงทีละขั้น ให้เห็นว่าตัวเลขสุดท้ายคือ "ผล" ไม่ใช่ค่าที่ต้องกรอก
+function calcBox(title, steps, total) {
+  return (
+    `<div class="calc-head">${title} <span>ระบบคำนวณให้ ไม่ต้องกรอก</span></div>` +
+    `<ol class="calc-steps">${steps.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ol>` +
+    `<div class="calc-total">${total}</div>`
+  );
+}
 
 function careerResult(text) {
   return text ? `<div class="career-result">${text}</div>` : '';
@@ -487,18 +513,37 @@ function careerPicker(p) {
         `<label class="career-option ${c.path === x.key ? 'is-selected' : ''}"><input type="radio" name="career-path" data-field="career.path" value="${x.key}" ${c.path === x.key ? 'checked' : ''} ${error ? 'aria-invalid="true"' : ''}>` +
         `<span><b>${x.label}</b><small>${x.sub}</small></span></label>`
     ).join('')}</div>${error ? `<div class="error">${esc(error)}</div>` : ''}</fieldset>` +
-    (c.path === 'student' ? studentFields(p) : '') +
+    (c.path === 'student' ? studentFields() : '') +
     ''
   );
 }
 
 // นักศึกษา: อายุที่คาดว่าจะเริ่มทำงาน (เริ่มนับเงินออมต่อเดือนตั้งแต่อายุนี้) และสายงานที่คาดว่าจะทำ
-function studentFields(p) {
+function studentFields() {
   return (
     `<div class="grid student-fields">` +
     field('career.student.startAge', 'อายุที่คาดว่าจะเริ่มทำงาน', 'ปี', 'ระบบเริ่มนับเงินออมต่อเดือนตั้งแต่อายุนี้', '', { step: 1, min: 15, max: 99, required: true }) +
     field('career.student.expect', 'สายงานที่คาดว่าจะทำ', '', 'เปลี่ยนได้ภายหลังเมื่อเริ่มทำงานจริง', '', { select: RWCareer.STUDENT_EXPECT }) +
     `</div>`
+  );
+}
+
+// ช่องเงินเดือนก่อนเกษียณของ ม.33 แบบเลือก 2 ทาง แทนช่องว่างที่ชวนให้กรอกยอดบำนาญผิดช่อง
+function ssoWageChoice(c, cap) {
+  const mode = RWCareer.ssoWageMode(c),
+    opt = (value, title, sub) =>
+      `<label class="wage-choice ${mode === value ? 'is-selected' : ''}"><input type="radio" name="sso-wage-mode" data-field="career.sso.wageMode" value="${value}" ${mode === value ? 'checked' : ''}>` +
+      `<span><b>${title}</b><small>${sub}</small></span></label>`;
+  FIELD_LABELS['career.sso.wageMode'] = 'เงินเดือนช่วงก่อนเกษียณ';
+  return (
+    `<fieldset class="wage-choices"><legend>คิดว่าเงินเดือนช่วง 5 ปีก่อนเกษียณจะอยู่ประมาณไหน</legend>` +
+    `<p class="hint">ประกันสังคมคิดบำนาญจากเงินเดือนเฉลี่ยช่วง 5 ปีสุดท้าย แต่นับให้ไม่เกิน ${money(cap)} บาท ต่อให้เงินเดือนจริงสูงกว่านั้นก็นับแค่นี้</p>` +
+    opt('cap', `${money(cap)} บาทขึ้นไป`, `ไม่ต้องกรอกเพิ่ม ระบบใช้ ${money(cap)} บาทคิดให้`) +
+    opt('own', `ต่ำกว่า ${money(cap)} บาท`, 'กรอกเงินเดือนเอง ถ้ายังไม่แน่ใจ ใส่เงินเดือนตอนนี้ไปก่อนได้') +
+    `</fieldset>` +
+    (mode === 'own'
+      ? `<div class="grid">${field('career.sso.wage', 'เงินเดือนช่วงก่อนเกษียณ', 'บาท/เดือน', 'ใส่<b>เงินเดือน</b>ก่อนหักอะไร ไม่ใช่ยอดบำนาญ', '', { required: true, placeholder: 'เช่น 15,000' })}</div>`
+      : '')
   );
 }
 
@@ -516,21 +561,43 @@ function careerForm(p) {
   const cards = [];
   if (c.path === 'private') {
     const r = rowFor('sso'),
-      est = RWCareer.ssoPension(c.sso.years, c.sso.wage, retireYear);
+      est = RWCareer.ssoPension(c.sso.years, RWCareer.ssoWage(c), retireYear),
+      // ผู้ใช้เอายอดบำนาญ (คิดจากเพดาน) มากรอกเป็นเงินเดือน
+      atCap = RWCareer.ssoPension(c.sso.years, '', retireYear).amount,
+      looksLikePension = RWCareer.ssoWageMode(c) === 'own' && filled(c.sso.wage) && atCap > 0 && Math.abs(Number(c.sso.wage) - atCap) <= 2;
     cards.push(
       careerCard(
         'เงินบำนาญชราภาพ ประกันสังคม มาตรา 33',
         'รายเดือน ตลอดชีพ',
-        what('เงินรายเดือนตลอดชีวิตจากประกันสังคม ได้เมื่อส่งเงินสมทบครบ 15 ปีและอายุ 55 ปีขึ้นไป ถ้าส่งไม่ถึง 15 ปีจะได้เป็นเงินก้อนครั้งเดียว') +
-          `<div class="grid">${field('career.sso.years', 'ส่งเงินสมทบรวมถึงวันเกษียณ', 'ปี', `นับรวมทุกที่ทำงาน · ค่าเริ่มต้นสมมติเริ่มทำงานอายุ ${DEFAULT_WORK_START} ปี`, '', YEARS)}` +
-          `${field('career.sso.wage', 'เงินเดือนเฉลี่ย 5 ปีสุดท้ายก่อนเกษียณ', 'บาท/เดือน', `ใส่เงินเดือนของคุณ ไม่ใช่ยอดบำนาญ · เว้นว่าง = ใช้เพดาน ${money(est.cap)} บาท`)}</div>`,
+        what('ทุกเดือนที่สลิปเงินเดือนหัก "ประกันสังคม" ส่วนหนึ่งของเงินนั้นเก็บไว้เป็นเงินเกษียณของคุณ ถ้าส่งรวมครบ 15 ปี จะได้เงินรายเดือนไปตลอดชีวิตตั้งแต่อายุ 55 ปี (ถ้ายังทำงานอยู่ จะเริ่มได้หลังออกจากงาน) ถ้าส่งไม่ถึง 15 ปีจะได้คืนเป็นเงินก้อนครั้งเดียว') +
+          `<div class="grid">${field(
+            'career.sso.years',
+            'จะส่งประกันสังคมรวมกี่ปี จนถึงวันเกษียณ',
+            'ปี',
+            `นับรวมทุกบริษัท ทั้งที่ส่งมาแล้วและที่จะส่งต่อ · ค่าเริ่มต้นคิดจากเริ่มทำงานตอนอายุ ${DEFAULT_WORK_START} ปี`,
+            'ตัวอย่าง: อายุ 25 ทำงานมาแล้ว 3 ปี และตั้งใจทำงานประจำถึงอายุ 60 → 3 + 35 = 38 ปี · ดูจำนวนเดือนที่ส่งมาแล้วได้ในแอป SSO+ · ยิ่งส่งนาน บำนาญยิ่งสูง (ส่ง 15 ปีได้ 20% ของเงินเดือน และเพิ่มอีก 1.5% ทุกปีที่ส่งเกิน)',
+            YEARS
+          )}</div>` +
+          ssoWageChoice(c, est.cap) +
+          CARE_NOTE,
         r
           ? r.age !== undefined
             ? `ส่งไม่ถึง 15 ปี ได้เงินบำเหน็จชราภาพประมาณ <b>${money(r.amount)} บาท</b> ตอนอายุ ${r.age} ปี (ยังไม่รวมผลประโยชน์ตอบแทนรายปี ดูยอดจริงในแอป SSO+)`
-            : `ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}<br><small>= ${fmt(est.rate * 100, 1)}% × เงินเดือนเฉลี่ย ${money(est.wage)} บาท${est.wage >= est.cap ? ' (เพดานประกันสังคม)' : ''}</small>`
+            : calcBox(
+                'ผลการคำนวณบำนาญ',
+                [
+                  `เงินเดือนที่ใช้คำนวณ <b>${money(est.wage)} บาท</b> <small>(${est.wage >= est.cap ? 'ยอดสูงสุดที่ประกันสังคมนับให้' : 'เงินเดือนที่กรอก'})</small>`,
+                  Math.floor(Number(c.sso.years)) > 15
+                    ? `ส่ง ${Math.floor(Number(c.sso.years))} ปี ได้อัตรา 20% + 1.5% × ${Math.floor(Number(c.sso.years)) - 15} ปีที่เกิน 15 ปี = ${fmt(est.rate * 100, 1)}%`
+                    : `ส่ง 15 ปี ได้อัตรา 20%`,
+                  `${money(est.wage)} × ${fmt(est.rate * 100, 1)}% = ${money(r.amount)} บาท`
+                ],
+                `บำนาญที่จะได้รับ ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}`
+              ) +
+              (looksLikePension ? `<p class="career-warn">ตัวเลขที่กรอกเท่ากับยอดบำนาญพอดี ช่องนี้ให้ใส่<b>เงินเดือน</b>ของคุณ หรือถ้าเงินเดือนถึง ${money(est.cap)} บาท เลือกข้อแรกได้เลย</p>` : '')
           : '',
         'sso',
-        { formula: `ส่งครบ 15 ปี ได้ 20% ของค่าจ้างเฉลี่ย 60 เดือนสุดท้าย (ไม่เกิน ${money(est.cap)} บาท) + 1.5% ต่อทุกปีที่ส่งเกิน 15 ปี · ส่งไม่ถึง 15 ปีได้บำเหน็จ = 3% ของค่าจ้าง × จำนวนเดือน × 2` }
+        { formula: `ส่งครบ 15 ปี ได้ 20% ของค่าจ้างเฉลี่ย 60 เดือนสุดท้าย (ไม่เกิน ${money(est.cap)} บาท) + 1.5% ต่อทุกปีที่ส่งเกิน 15 ปี · ส่งไม่ถึง 15 ปีได้บำเหน็จ = 3% ของค่าจ้าง × จำนวนเดือน × 2 (ระบบยังไม่รวมผลประโยชน์ตอบแทนรายปี ปี 2568 อยู่ที่ 2.97% ต่อปี) · เพดานค่าจ้าง: 17,500 บาท (2569–2571) · 20,000 บาท (2572–2574) · 23,000 บาท (2575 เป็นต้นไป) ระบบเฉลี่ยเพดานของ 5 ปีก่อนเกษียณให้` }
       )
     );
     const sev = rowFor('severance'),
@@ -539,10 +606,17 @@ function careerForm(p) {
       careerCard(
         'ค่าชดเชยกรณีเกษียณอายุ',
         'ไม่บังคับ',
-        what('เงินก้อนที่บริษัทจ่ายให้เมื่อให้คุณเกษียณ คิดตามอายุงานที่บริษัทเดียวกัน ถ้าลาออกเองหรือไม่แน่ใจ เว้นว่างได้') +
-          `<div class="grid">${field('career.sev.salary', 'เงินเดือนปัจจุบัน', 'บาท/เดือน', 'เว้นว่างถ้าไม่ได้ค่าชดเชย')}` +
-          `${field('career.sev.years', 'อายุงานที่ทำงานปัจจุบันเมื่อเกษียณ', 'ปี', 'นับเฉพาะนายจ้างปัจจุบัน', '', { step: 1 })}` +
-          `${field('career.sev.finalSalary', 'เงินเดือนที่คาดว่าจะได้ก่อนเกษียณ (ถ้ามี)', 'บาท/เดือน', 'เว้นว่าง = ใช้เงินเดือนปัจจุบัน')}</div>`,
+        what('ถ้าทำงานบริษัทเดิมไปจนถึงอายุเกษียณของบริษัท กฎหมายบังคับให้บริษัทจ่ายเงินก้อนให้ ยิ่งอยู่นานยิ่งได้มาก (สูงสุด 400 วันของเงินเดือน หรือราว 13 เดือน) แต่ถ้าลาออกเองจะไม่ได้ ถ้ายังไม่รู้ว่าจะอยู่ที่นี่ถึงเกษียณไหม เว้นว่างไว้ก่อนได้ ผลจะไม่สูงเกินจริง') +
+          `<div class="grid">${field('career.sev.salary', 'เงินเดือนปัจจุบัน', 'บาท/เดือน', 'เว้นว่างถ้าไม่คิดว่าจะอยู่บริษัทนี้จนเกษียณ')}` +
+          `${field('career.sev.years', 'ถ้าอยู่บริษัทนี้จนเกษียณ จะทำงานที่นี่รวมกี่ปี', 'ปี', 'นับเฉพาะบริษัทปัจจุบัน รวมปีที่ทำมาแล้ว', '', { step: 1 })}` +
+          `${field(
+            'career.sev.finalSalary',
+            'เงินเดือนเดือนสุดท้ายก่อนเกษียณ<span class="optional-tag">ไม่บังคับ</span>',
+            'บาท/เดือน',
+            'ระบุเป็นมูลค่าปัจจุบัน หากไม่ทราบ ระบบจะใช้เงินเดือนปัจจุบัน (ตัวเลขสีจางในช่อง) ในการคำนวณ',
+            '',
+            { placeholder: moneyText(c.sev.salary) }
+          )}</div>`,
         sev ? `ค่าชดเชย ${days} วัน ประมาณ <b>${money(sev.amount)} บาท</b> ตอนอายุ ${sev.age} ปี` : '',
         'severance',
         {
@@ -556,19 +630,62 @@ function careerForm(p) {
   if (c.path === 'gov_gpf' || c.path === 'gov_old') {
     const gpf = c.path === 'gov_gpf',
       r = rowFor('gov'),
-      est = gpf ? RWCareer.govGpfPension(RWCareer.govSalary(c), c.gov.years) : RWCareer.govOldPension(RWCareer.govSalary(c), c.gov.years);
+      living = rows.lumps.filter(x => x.career === 'gov_living'),
+      pensionOf = gpf ? RWCareer.govGpfPension : RWCareer.govOldPension,
+      used = RWCareer.govSalary(c),
+      est = pensionOf(used, c.gov.years),
+      usesFinal = filled(c.gov.finalSalary) && Number(c.gov.finalSalary) > 0,
+      // ผู้ใช้เอายอดบำนาญ (คิดจากเงินเดือนปัจจุบัน) มากรอกเป็นเงินเดือนก่อนเกษียณ
+      fromCurrent = filled(c.gov.salary) && filled(c.gov.years) ? pensionOf(Number(c.gov.salary), c.gov.years).amount : 0,
+      looksLikePension = usesFinal && fromCurrent > 0 && Math.abs(Number(c.gov.finalSalary) - fromCurrent) <= 2,
+      lowerThanNow = usesFinal && !looksLikePension && filled(c.gov.salary) && Number(c.gov.finalSalary) < Number(c.gov.salary),
+      raw = Math.round((used * Number(c.gov.years)) / 50),
+      capText = gpf
+        ? `แต่บำนาญได้สูงสุดไม่เกิน 70% ของเงินเดือน คือ ${money(used)} × 70% = ${money(Math.round(0.7 * used))} บาท`
+        : `แต่บำนาญได้สูงสุดไม่เกินเงินเดือนเดือนสุดท้าย คือ ${money(used)} บาท`;
     cards.push(
       careerCard(
         'บำนาญปกติ (ข้าราชการ)',
         'รายเดือน ตลอดชีพ',
-        what('เงินรายเดือนตลอดชีวิตจากราชการ ได้เมื่อรับราชการครบ 10 ปี ถ้าไม่ถึง 10 ปีจะได้เป็นเงินก้อนครั้งเดียว') +
-          `<div class="grid">${field('career.gov.salary', 'เงินเดือนปัจจุบัน', 'บาท/เดือน', '', '', REQ)}` +
-          `${field('career.gov.years', 'อายุราชการรวมเมื่อเกษียณ', 'ปี', `รวมเวลาทวีคูณ (ถ้ามี) · ค่าเริ่มต้นสมมติเริ่มรับราชการอายุ ${DEFAULT_WORK_START} ปี`, '', YEARS)}` +
-          `${field('career.gov.finalSalary', 'เงินเดือนที่คาดว่าจะได้ก่อนเกษียณ (ถ้ามี)', 'บาท/เดือน', 'เว้นว่าง = ใช้เงินเดือนปัจจุบัน')}</div>`,
+        what('รับราชการครบ 10 ปีขึ้นไป หลังเกษียณจะได้เงินรายเดือนจากรัฐไปตลอดชีวิต ยิ่งรับราชการนานและเงินเดือนช่วงท้ายสูง ยิ่งได้มาก ถ้าไม่ถึง 10 ปีจะได้เป็นเงินก้อนครั้งเดียว') +
+          `<div class="grid">${field('career.gov.salary', 'เงินเดือนปัจจุบัน', 'บาท/เดือน', 'ดูในสลิปเงินเดือน (เฉพาะเงินเดือน ไม่รวมเงินประจำตำแหน่ง)', '', REQ)}` +
+          `${field(
+            'career.gov.years',
+            'จะรับราชการรวมกี่ปี จนถึงวันเกษียณ',
+            'ปี',
+            `รวมปีที่รับราชการมาแล้ว · ค่าเริ่มต้นคิดจากเริ่มรับราชการตอนอายุ ${DEFAULT_WORK_START} ปี`,
+            'ตัวอย่าง: บรรจุตอนอายุ 25 เกษียณ 60 → 35 ปี · ถ้าเคยทำงานในพื้นที่ที่ได้ "เวลาทวีคูณ" (นับเวลาเพิ่มให้ เช่น พื้นที่ชายแดนใต้) ให้บวกเพิ่ม ถ้าไม่มีไม่ต้องใส่',
+            YEARS
+          )}` +
+          `${field(
+            'career.gov.finalSalary',
+            (gpf ? 'เงินเดือนเฉลี่ย 5 ปีสุดท้ายก่อนเกษียณ' : 'เงินเดือนเดือนสุดท้ายก่อนเกษียณ') + '<span class="optional-tag">ไม่บังคับ</span>',
+            'บาท/เดือน',
+            'ระบุเป็นมูลค่าปัจจุบัน หากไม่ทราบ ระบบจะใช้เงินเดือนปัจจุบัน (ตัวเลขสีจางในช่อง) ในการคำนวณ',
+            '',
+            { placeholder: moneyText(c.gov.salary) }
+          )}</div>`,
         r
           ? r.age !== undefined
             ? `บำเหน็จประมาณ <b>${money(r.amount)} บาท</b> ตอนอายุ ${r.age} ปี`
-            : `ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}${est.capped ? ' (ชนเพดาน)' : ''}`
+            : calcBox(
+                'ผลการคำนวณบำนาญ',
+                [
+                  `เงินเดือนที่ใช้คำนวณ <b>${money(used)} บาท</b> <small>(${usesFinal ? 'ตามที่กรอก' : 'เงินเดือนปัจจุบัน เพราะไม่ได้กรอกเงินเดือนก่อนเกษียณ'})</small>`,
+                  `${money(used)} × ${esc(c.gov.years)} ปี ÷ 50 = ${money(raw)} บาท`,
+                  est.capped ? capText : ''
+                ],
+                `บำนาญที่จะได้รับ ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}`
+              ) +
+              (living.length
+                ? `<p class="calc-extra">และมีสิทธิรับ<b>บำเหน็จดำรงชีพ</b> (เงินก้อน 15 เท่าของบำนาญ รวมไม่เกิน 500,000 บาท ไม่ทำให้บำนาญรายเดือนลดลง): ` +
+                  `${living.map(x => `อายุ ${x.age} ปี ${money(x.amount)} บาท`).join(' · ')} <small>(ยอดเงิน ณ วันที่รับ)</small></p>`
+                : '') +
+              (looksLikePension
+                ? `<p class="career-warn">ตัวเลขในช่อง "เงินเดือนก่อนเกษียณ" เท่ากับยอดบำนาญพอดี ช่องนี้ให้ใส่<b>เงินเดือน</b>ที่คาดว่าจะได้ช่วงก่อนเกษียณ ถ้าไม่ทราบให้เว้นว่าง</p>`
+                : lowerThanNow
+                  ? `<p class="career-warn">เงินเดือนก่อนเกษียณที่กรอกต่ำกว่าเงินเดือนตอนนี้ ปกติเงินเดือนข้าราชการขึ้นทุกปี ลองตรวจอีกครั้ง</p>`
+                  : '')
           : '',
         'gov',
         {
@@ -576,7 +693,9 @@ function careerForm(p) {
             (gpf
               ? 'สมาชิก กบข.: เงินเดือนเฉลี่ย 60 เดือนสุดท้าย × อายุราชการ ÷ 50 ไม่เกิน 70% ของเงินเดือนเฉลี่ย'
               : 'ไม่เป็นสมาชิก กบข.: เงินเดือนเดือนสุดท้าย × อายุราชการ ÷ 50 ไม่เกินเงินเดือนเดือนสุดท้าย') +
-            ' · รับราชการไม่ถึง 10 ปีได้บำเหน็จ = เงินเดือน × อายุราชการ'
+            ' · รับราชการไม่ถึง 10 ปีได้บำเหน็จ = เงินเดือน × อายุราชการ' +
+            ' · บำเหน็จดำรงชีพ = บำนาญ × 15 รวมไม่เกิน 500,000 บาท แบ่งรับ: อายุต่ำกว่า 65 ไม่เกิน 200,000 · อายุ 65 รวมไม่เกิน 400,000 · อายุ 70 รวมไม่เกิน 500,000' +
+            ' · ผู้รับบำนาญที่ได้บำนาญรวมเงินช่วยค่าครองชีพ (ช.ค.บ.) ต่ำกว่า 10,000 บาท อาจได้เติมให้ครบ 10,000 บาทตามเงื่อนไขกรมบัญชีกลาง (ระบบยังไม่นำมาคิด)'
         }
       )
     );
@@ -585,8 +704,8 @@ function careerForm(p) {
         careerCard(
           'เงินประเดิม กบข.',
           'ไม่บังคับ',
-          what('เฉพาะผู้ที่รับราชการก่อน 27 มี.ค. 2540 ถ้าไม่มีหรือไม่แน่ใจ เว้นว่างได้') +
-            field('career.gov.initial', 'เงินประเดิม', 'บาท', 'เว้นว่างถ้าไม่มี'),
+          what('เงินก้อนที่รัฐใส่ให้ครั้งเดียวตอนตั้ง กบข. มีเฉพาะคนที่รับราชการก่อน 27 มี.ค. 2540 แล้วสมัคร กบข. ถ้าบรรจุหลังจากนั้นไม่มีแน่นอน เว้นว่างได้') +
+            field('career.gov.initial', 'เงินประเดิม', 'บาท', 'ดูในรายงานสมาชิก กบข. หรือแอป My GPF · เว้นว่างถ้าไม่มี'),
           '',
           '',
           { optional: true, open: filled(c.gov.initial) }
@@ -599,10 +718,28 @@ function careerForm(p) {
       careerCard(
         'เงินบำนาญชราภาพ ประกันสังคม มาตรา 39',
         'รายเดือน ตลอดชีพ',
-        what('เงินรายเดือนตลอดชีวิตจากประกันสังคม มาตรา 39 ได้เมื่อส่งเงินสมทบรวมครบ 15 ปี') +
-          `<div class="grid">${field('career.m39.years', 'ส่งเงินสมทบรวม (มาตรา 33 + มาตรา 39)', 'ปี', '', '', YEARS)}</div>`,
+        what('มาตรา 39 คือการส่งประกันสังคมต่อเองหลังลาออกจากงานประจำ ถ้าส่งรวมครบ 15 ปี (นับรวมช่วงที่ทำงานประจำด้วย) จะได้เงินรายเดือนตลอดชีวิต แต่คิดจากเงินเดือนสมมติ 4,800 บาทเท่ากันทุกคน ยอดจึงไม่สูง เช่น ส่ง 15 ปีได้ราว 960 บาท/เดือน') +
+          `<div class="grid">${field(
+            'career.m39.years',
+            'จะส่งประกันสังคมรวมกี่ปี (ตอนทำงานประจำ + ตอนส่งเอง)',
+            'ปี',
+            'ดูจำนวนเดือนที่ส่งมาแล้วได้ในแอป SSO+ แล้วบวกปีที่ตั้งใจจะส่งต่อ',
+            'ตัวอย่าง: ทำงานบริษัท 10 ปี แล้วส่งเองต่ออีก 12 ปี → 22 ปี · ถ้าขาดส่ง 3 เดือนติดกัน สิทธิมาตรา 39 จะสิ้นสุด',
+            YEARS
+          )}</div>` +
+          CARE_NOTE.replace('</p>', ' กลุ่มที่ย้ายจากมาตรา 33 มาส่งมาตรา 39 ช่วงท้ายมักได้บำนาญสูงขึ้นมากถ้าสูตรนี้มีผล</p>'),
         r
-          ? `ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}`
+          ? calcBox(
+              'ผลการคำนวณบำนาญ',
+              [
+                'เงินเดือนที่ใช้คำนวณ <b>4,800 บาท</b> <small>(ฐานคงที่ของมาตรา 39)</small>',
+                Math.floor(Number(c.m39.years)) > 15
+                  ? `ส่ง ${Math.floor(Number(c.m39.years))} ปี ได้อัตรา 20% + 1.5% × ${Math.floor(Number(c.m39.years)) - 15} ปีที่เกิน 15 ปี = ${fmt(RWCareer.ssoRate(c.m39.years) * 100, 1)}%`
+                  : 'ส่ง 15 ปี ได้อัตรา 20%',
+                `4,800 × ${fmt(RWCareer.ssoRate(c.m39.years) * 100, 1)}% = ${money(r.amount)} บาท`
+              ],
+              `บำนาญที่จะได้รับ ประมาณ <b>${money(r.amount)} บาท/เดือน</b> ${startText(r)}`
+            )
           : filled(c.m39.years) && Number(c.m39.years) < 15
             ? 'ส่งไม่ถึง 15 ปี จะได้เป็นเงินก้อนบำเหน็จแทน ใส่ยอดใน "รายได้อื่น" ด้านล่าง'
             : '',
@@ -618,9 +755,9 @@ function careerForm(p) {
       careerCard(
         'เงินบำเหน็จชราภาพ ประกันสังคม มาตรา 40',
         'เงินก้อน เมื่ออายุ 60',
-        what('เงินก้อนที่ได้คืนตอนอายุ 60 จากประกันสังคม มาตรา 40 (เฉพาะทางเลือกที่ 2 และ 3) ถ้าไม่ได้สมัครหรือไม่ทราบ เลือก "ไม่ได้สมัคร / ไม่ทราบ"') +
-          `<div class="grid">${field('career.m40.option', 'ทางเลือกที่สมัคร', '', '', '', { select: RWCareer.M40_OPTIONS, required: true })}` +
-          (['2', '3'].includes(String(c.m40.option)) ? field('career.m40.years', 'ส่งเงินสมทบรวมถึงอายุ 60 ปี', 'ปี', '', '', YEARS) : '') +
+        what('มาตรา 40 คือประกันสังคมสำหรับคนไม่มีนายจ้าง สมัครและจ่ายเองทุกเดือน ทางเลือกที่ 2 และ 3 มีเงินเก็บคืนให้ตอนอายุ 60 เป็นเงินก้อน (ไม่ใช่รายเดือน) ถ้าไม่ได้สมัครหรือไม่ทราบ เลือก "ไม่ได้สมัคร / ไม่ทราบ"') +
+          `<div class="grid">${field('career.m40.option', 'ทางเลือกที่สมัคร', '', 'ไม่แน่ใจ ดูในแอป SSO+ หรือโทร 1506', '', { select: RWCareer.M40_OPTIONS, required: true })}` +
+          (['2', '3'].includes(String(c.m40.option)) ? field('career.m40.years', 'จะส่งรวมกี่ปี จนถึงอายุ 60', 'ปี', 'นับรวมปีที่ส่งมาแล้ว', '', YEARS) : '') +
           `</div><details class="rw-support-details"><summary>ทราบยอดจากแอป SSO+ แล้ว</summary>${field('career.m40Lump', 'เงินบำเหน็จชราภาพจากแอป SSO+', 'บาท', 'ถ้ากรอก ระบบใช้ยอดนี้แทนค่าประมาณ')}</details>`,
         a ? `ได้รับประมาณ <b>${money(a.amount)} บาท</b> ตอนอายุ ${a.age} ปี` : '',
         'freelance',
@@ -631,8 +768,8 @@ function careerForm(p) {
       careerCard(
         'กองทุนการออมแห่งชาติ (กอช.)',
         'ไม่บังคับ',
-        what('กองทุนออมเงินที่รัฐช่วยสมทบเพิ่มให้ทุกปี ถ้าไม่ได้เป็นสมาชิก เว้นว่างได้') +
-          field('career.nsfYearly', 'ออมเข้า กอช. ต่อปี', 'บาท/ปี', 'เว้นว่างถ้าไม่ได้เป็นสมาชิก') +
+        what('กองทุนออมเงินของรัฐ สำหรับคนที่ไม่มีบำนาญจากงาน ออมเท่าไรรัฐช่วยเติมให้อีก (สูงสุด 1,800 บาทต่อปี) ฝากขั้นต่ำครั้งละ 50 บาท ถ้าไม่ได้เป็นสมาชิก เว้นว่างได้') +
+          field('career.nsfYearly', 'ออมเข้า กอช. ต่อปี', 'บาท/ปี', 'เช่น ฝากเดือนละ 500 บาท = 6,000 บาท/ปี · เว้นว่างถ้าไม่ได้เป็นสมาชิก') +
           (filled(c.nsfPension) ? field('career.nsfPension', 'บำนาญ กอช. ที่กรอกไว้ในแผนเดิม', 'บาท/เดือน', 'ลบยอดนี้ได้ถ้ากรอกยอดออมต่อปีด้านบนแล้ว') : ''),
         b.length
           ? b.map(x => (x.age !== undefined ? `รัฐสมทบรวมประมาณ <b>${money(x.amount)} บาท</b> ได้รับเมื่ออายุ ${x.age} ปี` : `บำนาญ <b>${money(x.amount)} บาท/เดือน</b> ${startText(x)}`)).join('<br>')
@@ -667,7 +804,7 @@ function careerForm(p) {
         `<p class="hint">ระบบเริ่มนับเงินออมต่อเดือนตั้งแต่อายุ ${filled(start) ? start : '—'} ปี (อายุที่คาดว่าจะเริ่มทำงาน)` +
           (c.student.expect === 'unknown'
             ? ' และยังไม่นับสวัสดิการของสายงานใด เพื่อให้ผลไม่สูงเกินจริง ตัวเลขด้านล่างใช้ดูเทียบเท่านั้น</p>' + preview()
-            : ' ค่าจ้างคิดเต็มเพดานประกันสังคม และส่งต่อเนื่องจนเกษียณ</p>') +
+            : ' และสมมติว่าทำงานต่อเนื่องจนเกษียณ โดยเงินเดือนช่วงท้ายถึงยอดสูงสุดที่ประกันสังคมนับให้</p>') +
           `<button type="button" class="link-button" data-form-step="0">เปลี่ยนสายงานที่คาดว่าจะทำ</button>`,
         r
           ? r.age !== undefined
@@ -683,7 +820,7 @@ function careerForm(p) {
       careerCard(
         'เบี้ยยังชีพผู้สูงอายุ',
         'รายเดือน ตั้งแต่ 60',
-        what('เงินที่รัฐจ่ายให้ผู้สูงอายุทุกเดือน ตั้งแต่อายุ 60 ปี ไม่ต้องกรอกอะไร') +
+        what('เงินที่รัฐจ่ายให้ผู้สูงอายุทุกเดือน ตั้งแต่อายุ 60 ปี ไม่ต้องกรอกอะไร แค่ไปลงทะเบียนที่เขต/อบต. เมื่ออายุ 59 ปี') +
           `${bool('career.elderly', 'นับเบี้ยยังชีพผู้สูงอายุในแผน')}`,
         '',
         'elderly',
@@ -696,6 +833,7 @@ function careerForm(p) {
   return (
     `<p class="career-current">สายงาน: <b>${name}</b> <button type="button" class="link-button" data-form-step="0">เปลี่ยน</button></p>` +
     `<p class="career-intro">ระบบประมาณเงินจากสวัสดิการของสายงานให้ ถ้าไม่แน่ใจ ใช้ค่าที่ระบบใส่ไว้ได้เลย</p>` +
+    careerBasics() +
     `<div class="career-cards">${cards.join('')}</div><p class="hint career-note">ตัวเลขเป็นค่าประมาณ ตรวจสิทธิจริงกับหน่วยงานอีกครั้ง</p>`
   );
 }
@@ -836,10 +974,12 @@ function employerForm(p) {
   const c = RWCareer.careerOf(p);
   if (c.path === 'private')
     return (
-      `<div class="money-section employer-section"><h3>กองทุนสำรองเลี้ยงชีพ (PVD)</h3>${bool('career.pvd', 'ที่ทำงานมีกองทุนสำรองเลี้ยงชีพ')}` +
+      `<div class="money-section employer-section"><h3>กองทุนสำรองเลี้ยงชีพ (PVD)</h3>` +
+      `<p class="hint">บริษัทหักเงินเดือนคุณไปออม แล้วบริษัทใส่เงินเพิ่มให้อีกส่วน ได้คืนเป็นเงินก้อนตอนออกจากงานหรือเกษียณ ดูว่าสลิปมีรายการ "กองทุนสำรองเลี้ยงชีพ" หรือ "PVD" ไหม</p>` +
+      `${bool('career.pvd', 'ที่ทำงานมีกองทุนสำรองเลี้ยงชีพ')}` +
       (c.pvd === true
-        ? `<p class="hint">กรอกเฉพาะส่วนที่นายจ้างสมทบ (มักเป็น 2–15% ของค่าจ้าง)</p>` +
-          field('employer', 'นายจ้างสมทบต่อเดือน', 'บาท/เดือน', 'ดูในสลิปเงินเดือนหรือรายงาน PVD', '', REQ) +
+        ? `<p class="hint">ช่องนี้กรอกเฉพาะส่วนที่<b>บริษัทใส่ให้</b> (มัก 2–15% ของเงินเดือน) ส่วนที่หักจากเงินเดือนคุณ ใส่เป็นรายการ "ออมเพื่อเกษียณ"</p>` +
+          field('employer', 'บริษัทสมทบให้ต่อเดือน', 'บาท/เดือน', 'ดูในสลิปเงินเดือนหรือรายงาน PVD · เช่น เงินเดือน 25,000 บริษัทสมทบ 5% = 1,250 บาท', '', REQ) +
           sourceLinks('pvd')
         : '') +
       `</div>`
@@ -848,7 +988,7 @@ function employerForm(p) {
     return (
       `<div class="money-section employer-section"><h3>กบข.</h3>` +
       `<p class="hint">กรอกเฉพาะส่วนที่รัฐจ่ายให้ (เงินสะสมของคุณใส่เป็นรายการ "ออมเพื่อเกษียณ")</p>` +
-      field('employer', 'เงินสมทบ + เงินชดเชยจากรัฐต่อเดือน', 'บาท/เดือน', 'ดูในรายงานสมาชิก กบข.', '', REQ) +
+      field('employer', 'เงินสมทบ + เงินชดเชยจากรัฐต่อเดือน', 'บาท/เดือน', 'ดูในรายงานสมาชิก กบข. หรือแอป My GPF · ถ้าไม่ทราบ ใช้ประมาณ 5% ของเงินเดือน (รัฐสมทบ 3% + ชดเชย 2%)', '', REQ) +
       `</div>`
     );
   if (!c.path && Number(p.employer) > 0)
@@ -952,18 +1092,7 @@ function refreshConditionalFields() {
 function formSummary() {
   if (state.step >= 2) return afterRetirementSummary(state.draft);
   const p = state.draft,
-    items = RWPlanning.summarizeAssets(p),
-    a =
-      p.assetEntryMode === 'items'
-        ? items
-        : {
-            valid: !empty(p.finance.assets),
-            assets: Number(p.finance.assets),
-            retirementSavings: Number(p.sav)
-          },
-    b = Finance.budget(p),
-    known = a.valid,
-    excluded = known ? Math.max(0, a.assets - a.retirementSavings) : null;
+    b = Finance.budget(p);
   return (
     `<div class="panel-title"><span>● สรุประหว่างกรอก</span></div><div class="summary-inner">` +
     `<div class="summary-money"><span>เงินออมปัจจุบัน</span><strong>${empty(p.sav) ? '—' : money(p.sav)} <small>บาท</small>` +
@@ -1007,8 +1136,7 @@ function afterRetirementSummary(p) {
 function repeatSection(kind, title, description) {
   const p = state.draft,
     isLump = kind === 'lumps',
-    fromHome = p[kind].filter(x => x?.household || x?.career),
-    own = p[kind].length - fromHome.length;
+    fromHome = p[kind].filter(x => x?.household || x?.career);
   // แถวที่สร้างจาก "สมาชิกในบ้าน" แสดงแบบอ่านอย่างเดียว แก้ได้ที่ขั้น 1
   const homeRows = fromHome.length
     ? `<p class="member-generated hint">รวม${isLump ? 'เงินก้อน' : 'รายได้'}จากสายงานหรือสมาชิกในครอบครัวแล้ว ${fromHome.length} รายการ (แก้ที่หัวข้อนั้น)</p>`
@@ -1146,12 +1274,7 @@ function formPage() {
   RWPlanning.enableMonthly(state.draft);
   if (state.quick) return quickFormPage();
   const p = normalizeSES(state.draft),
-    labels = ['เกี่ยวกับคุณ', 'เงินตอนนี้', 'หลังเกษียณ', 'สมมติฐานและตรวจ'],
-    yesNo = [
-      ['unknown', 'ยังไม่ทราบ / ไม่ตอบ'],
-      ['yes', 'มี'],
-      ['no', 'ไม่มี']
-    ];
+    labels = ['เกี่ยวกับคุณ', 'เงินตอนนี้', 'หลังเกษียณ', 'สมมติฐานและตรวจ'];
   let body = '';
   if (state.step === 0)
     body =
