@@ -1,0 +1,112 @@
+/* หน้าเริ่มต้น (หน้า 1 เมื่อยังไม่มีแผน): แถบด้านบนตามปกติ แล้วหัวข้อ + คำอธิบาย + ปุ่มสร้างแผน อยู่กลางพื้นที่ที่เหลือ */
+
+body.is-start #content {
+  max-width: none;
+  padding: 0;
+}
+
+.start-screen {
+  min-height: calc(100vh - 134px); /* 134px = แถบเมนู 80 + แถบหัวหน้า 54 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+.start-screen h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #2b2a27;
+  margin: 0 0 14px;
+}
+.start-screen p {
+  font-size: 14px;
+  color: #686868;
+  margin: 0 0 30px;
+}
+/* ปุ่มสร้างแผน 2 แบบ: แบบเบื้องต้น และแบบละเอียด (ใช้ทั้งหน้าเริ่มต้นและหน้าแผนของฉัน) */
+.create-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 14px;
+  justify-content: center;
+}
+.create-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 20px;
+  border: 1px solid #d8cfc0;
+  border-radius: 14px;
+  background: #fff;
+  color: #282828;
+  cursor: pointer;
+  font: inherit;
+}
+.create-choice b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.create-choice small {
+  font-size: 13px;
+  color: #686868;
+}
+.create-choice:hover,
+.create-choice:focus-visible {
+  border-color: #c4973f;
+  background: #fdf9f0;
+}
+.create-choice.primary {
+  border-color: #c4973f;
+  background: #fbf3df;
+}
+@media (max-width: 560px) {
+  .create-choices {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
+
+/* หน้าแผนของฉัน: ปุ่มไฟล์แผน (นำเข้า / ดาวน์โหลดไฟล์สำรอง) อยู่ขวาบน ขนาดเท่ากัน */
+.plans-header {
+  align-items: flex-start;
+}
+.plans-header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.plans-file-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+#content .plans-file-actions .button {
+  padding: 8px 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 0;
+}
+.start-screen {
+  position: relative;
+}
+.start-screen .plans-file-actions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+@media (max-width: 560px) {
+  .plans-header-side {
+    align-items: stretch;
+    width: 100%;
+  }
+  .start-screen .plans-file-actions {
+    position: static;
+    margin-bottom: 24px;
+  }
+}

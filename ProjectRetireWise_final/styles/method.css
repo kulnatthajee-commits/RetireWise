@@ -1,0 +1,298 @@
+/* หน้าสูตรและแหล่งอ้างอิง (pages/page5-method.js) — หน้าอ่านอย่างเดียว เน้นอ่านง่าย ข้อความสั้น */
+
+.mp {
+  max-width: 980px;
+  margin: 0 auto;
+}
+#content .mp-title {
+  margin: 0 0 22px;
+}
+.mp-card {
+  padding: 28px 30px;
+  margin-bottom: 20px;
+  scroll-margin-top: 100px;
+}
+.mp-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.mp-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f2e7c9;
+  color: #8a6b27;
+  font-weight: 600;
+}
+#content .mp-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.mp-head p {
+  margin: 2px 0 0;
+  color: #686868;
+  font-size: 13px;
+}
+.mp-sub {
+  font-size: 15px;
+  margin: 24px 0 10px;
+}
+.mp-note {
+  font-size: 13px;
+  color: #686868;
+  margin: 14px 0 0;
+}
+
+/* 1) สมการ */
+.mp-eq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mp-eq {
+  padding: 14px 16px;
+  border: 1px solid #eee9dc;
+  border-radius: 12px;
+  background: #fbfaf6;
+}
+.mp-eq > span {
+  display: block;
+  font-size: 12px;
+  color: #8a6b27;
+  margin-bottom: 4px;
+}
+.mp-eq > div,
+.mp-eq-block {
+  font-size: 15px;
+  color: #282828;
+  overflow-wrap: anywhere;
+}
+.mp-eq sub,
+.mp-eq sup,
+.mp-eq-block sub,
+.mp-eq-block sup,
+.mp-vars sub,
+.mp-result sub {
+  font-size: 70%;
+}
+.mp-eq-block {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fbfaf6;
+  line-height: 2.1;
+}
+.mp-vars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  margin: 18px 0 0;
+}
+.mp-vars > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #ece6da;
+}
+.mp-vars dt {
+  font-weight: 600;
+  color: #8b6b32;
+  font-size: 14px;
+}
+.mp-vars dd {
+  margin: 0;
+  font-size: 13px;
+  color: #686868;
+}
+.mp-more {
+  margin-top: 14px;
+  border: 1px solid #eee9dc;
+  border-radius: 12px;
+  padding: 0 16px;
+}
+.mp-more > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #385888;
+}
+.mp-more[open] > summary {
+  border-bottom: 1px solid #eee9dc;
+  margin-bottom: 12px;
+}
+.mp-more p {
+  font-size: 13px;
+  color: #444;
+}
+.mp-result {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.mp-result li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffcf3;
+  font-size: 13px;
+}
+
+/* 2) ระดับความพร้อม */
+.mp-levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.mp-level {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 12px;
+  border-top: 4px solid;
+  background: #faf8f3;
+}
+.mp-level span {
+  font-size: 12px;
+  color: #686868;
+}
+.mp-level b {
+  font-size: 15px;
+}
+.mp-level small {
+  font-size: 13px;
+  color: #686868;
+  line-height: 1.7;
+}
+.mp-level[class*='lv'] {
+  border-color: var(--lv); /* สีระดับ 1–4 ตั้งไว้ใน results.css */
+}
+.mp-defs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+.mp-defs > div {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #faf8f3;
+}
+.mp-defs dt {
+  font-weight: 600;
+  font-size: 14px;
+}
+.mp-defs dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #686868;
+}
+
+/* 3–4) ตาราง */
+.mp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.mp-table th,
+.mp-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 12px;
+  border-bottom: 1px solid #eee9dc;
+}
+.mp-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #686868;
+  background: #faf8f3;
+}
+.mp-table tbody th {
+  font-weight: 600;
+  color: #282828;
+  width: 30%;
+}
+.mp-table td {
+  color: #444;
+}
+.mp-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  font-size: 13px;
+}
+.mp-sources ul {
+  margin: 4px 0 12px;
+  padding-left: 18px;
+}
+
+/* 5) ข้อมูลอ้างอิง */
+.mp-data {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.mp-source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #eee9dc;
+  border-radius: 12px;
+}
+.mp-source b {
+  font-size: 15px;
+}
+.mp-source p {
+  margin: 0;
+  font-size: 13px;
+  color: #686868;
+  line-height: 1.7;
+  flex: 1;
+}
+.mp-source a {
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .mp-levels {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mp-data,
+  .mp-eq-grid,
+  .mp-vars,
+  .mp-sources,
+  .mp-defs {
+    grid-template-columns: 1fr;
+  }
+  .mp-result {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .mp-card {
+    padding: 20px;
+  }
+  .mp-levels {
+    grid-template-columns: 1fr;
+  }
+  .mp-vars > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+/* ตารางในหน้านี้แสดงครบทุกแถว ไม่ต้องเลื่อนในกรอบ */
+#content .mp .table-wrap {
+  max-height: none;
+  overflow: visible;
+}
