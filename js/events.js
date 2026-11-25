@@ -41,6 +41,23 @@ function formatMoneyInput(el) {
   el.setSelectionRange?.(pos, pos);
 }
 
+// ตัวเลขสายงานที่กรอกเกินช่วงที่เป็นไปได้: แสดงข้อความเตือนใต้ช่องทันทีระหว่างพิมพ์ (ช่องว่างไม่เตือน รอให้กดถัดไป)
+function showLiveCareerError(el, message) {
+  const box = el.closest('.field');
+  if (!box) return;
+  box.querySelector('.error')?.remove();
+  box.classList.toggle('has-error', !!message);
+  box.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  if (!message) return;
+  box.querySelector('.input')?.setAttribute('aria-invalid', 'true');
+  el.setAttribute('aria-invalid', 'true');
+  const div = document.createElement('div');
+  div.className = 'error';
+  div.id = el.id + '_err';
+  div.textContent = message;
+  box.appendChild(div);
+}
+
 document.addEventListener('input', e => {
   if (['cur', 'ret', 'end'].includes(e.target.dataset?.field) && $('#age-timeline-wrap'))
     $('#age-timeline-wrap').innerHTML = ageTimeline({
@@ -71,6 +88,8 @@ document.addEventListener('input', e => {
     )
       value = null;
     set(state.draft, el.dataset.field, value);
+    if (el.dataset.field.startsWith('career.') && el.type !== 'checkbox' && el.tagName !== 'SELECT')
+      showLiveCareerError(el, String(value).trim() === '' ? '' : RWCareer.careerErrors(state.draft)[el.dataset.field]);
     if (el.dataset.field.endsWith('.customCategory')) refreshMonthlyFilter();
     // ช่องเงินเดือนก่อนเกษียณ (ไม่บังคับ) แสดงเงินเดือนปัจจุบันเป็นตัวเลขสีจาง
     const finalOf = { 'career.gov.salary': '#f_career_gov_finalSalary', 'career.sev.salary': '#f_career_sev_finalSalary' }[el.dataset.field];

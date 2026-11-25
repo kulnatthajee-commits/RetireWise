@@ -214,3 +214,76 @@ console.log('ผ่าน career (เงินก้อนตามสายง�
   const short = { ...gov, career: { path: 'gov_gpf', gov: { salary: 28000, years: 8 } } };
   assert.equal(C.careerRows(short, 2026).lumps.filter(x => x.career === 'gov_living').length, 0, 'ไม่ถึง 10 ปีได้บำเหน็จ ไม่มีบำเหน็จดำรงชีพ');
 }
+
+// ===== ขอบเขตการกรอก: ค่าเกินจริงต้องถูกปฏิเสธ และต้องไม่สร้างแถวรายรับ =====
+// cur 40 / ret 60 → ส่งสมทบได้สูงสุด 45 ปี (ret − 15) ไม่ใช่ 50
+{
+  const mk = career => ({ ...base(), career: { elderly: false, pvd: false, ...career } });
+  const rowsOf = p => {
+    const r = C.careerRows(p, 2026);
+    return r.incomes.length + r.lumps.filter(x => x.career !== 'elderly').length;
+  };
+  const sso = (years, extra = {}) => mk({ path: 'private', sso: { years, wage: '', wageMode: 'cap', ...extra } });
+  const gov = (salary, years, extra = {}) => mk({ path: 'gov_gpf', gov: { salary, years, initial: '', ...extra } });
+  // [ชื่อช่อง, แผนที่กรอกค่าผิด, คีย์ที่ต้องมี error]
+  const bad = [
+    ['ม.33 ปีส่ง 288888', sso(288888), 'career.sso.years'],
+    ['ม.33 ปีส่งเกินช่วงทำงาน (46 ปี)', sso(46), 'career.sso.years'],
+    ['ม.33 ปีส่งติดลบ', sso(-5), 'career.sso.years'],
+    ['ม.33 ปีส่งเป็นตัวอักษร', sso('abc'), 'career.sso.years'],
+    ['ม.33 เงินเดือนเกินช่วง', sso(25, { wageMode: 'own', wage: 99999999 }), 'career.sso.wage'],
+    ['ม.39 ปี 288888', mk({ path: 'self39', m39: { years: 288888 } }), 'career.m39.years'],
+    ['ม.39 ปีเกินช่วงทำงาน', mk({ path: 'self39', m39: { years: 46 } }), 'career.m39.years'],
+    ['ม.39 ปีติดลบ', mk({ path: 'self39', m39: { years: -1 } }), 'career.m39.years'],
+    ['ข้าราชการ เงินเดือนเกินช่วง', gov(99999999, 25), 'career.gov.salary'],
+    ['ข้าราชการ เงินเดือน 0', gov(0, 25), 'career.gov.salary'],
+    ['ข้าราชการ อายุราชการ 288888', gov(30000, 288888), 'career.gov.years'],
+    ['ข้าราชการ อายุราชการเกินช่วง', gov(30000, 46), 'career.gov.years'],
+    ['ข้าราชการ เงินประเดิมเกินช่วง', gov(30000, 25, { initial: 99999999999 }), 'career.gov.initial'],
+    ['ข้าราชการ เงินเดือนก่อนเกษียณเกินช่วง', gov(30000, 25, { finalSalary: 99999999 }), 'career.gov.finalSalary'],
+    ['ชดเชย อายุงาน 288888', mk({ path: 'private', sso: { years: 25, wage: '', wageMode: 'cap' }, sev: { salary: 30000, years: 288888 } }), 'career.sev.years'],
+    ['ชดเชย เงินเดือนเกินช่วง', mk({ path: 'private', sso: { years: 25, wage: '', wageMode: 'cap' }, sev: { salary: 99999999, years: 10 } }), 'career.sev.salary'],
+    ['ม.40 ปี 288888', mk({ path: 'freelance', m40: { option: '3', years: 288888 } }), 'career.m40.years'],
+    ['ม.40 ยอดจากแอปเกินช่วง', mk({ path: 'freelance', m40: { option: '3', years: 10 }, m40Lump: 99999999 }), 'career.m40Lump'],
+    ['กอช. ออมต่อปีเกิน 30,000', mk({ path: 'freelance', m40: { option: '1', years: '' }, nsfYearly: 300000 }), 'career.nsfYearly'],
+    ['กอช. บำนาญเกินช่วง', mk({ path: 'freelance', m40: { option: '1', years: '' }, nsfPension: 99999999 }), 'career.nsfPension']
+  ];
+  for (const [name, plan, key] of bad) {
+    assert.ok(C.careerErrors(plan)[key], `${name}: ต้องมี error ที่ ${key}`);
+    // ค่าเกินจริงต้องไม่เข้าไปคำนวณ ไม่งั้นสรุปจะโชว์บำนาญเป็นล้านบาท
+    const r = C.careerRows(plan, 2026);
+    const total = [...r.incomes, ...r.lumps].filter(x => x.career !== 'elderly').reduce((s, x) => s + x.amount, 0);
+    assert.ok(total < 5e6, `${name}: ยอดที่สร้างต้องไม่เกินจริง (ได้ ${total})`);
+  }
+  // ค่าที่ผิดต้องไม่สร้างแถวของรายการนั้นเลย
+  assert.equal(rowsOf(sso(288888)), 0, 'ม.33 ปีผิด ไม่สร้างแถว');
+  assert.equal(rowsOf(mk({ path: 'self39', m39: { years: 288888 } })), 0, 'ม.39 ปีผิด ไม่สร้างแถว');
+  assert.equal(rowsOf(gov(30000, 288888)), 0, 'ข้าราชการปีผิด ไม่สร้างแถว');
+
+  // ค่าสูงสุดที่ยังเป็นไปได้ต้องผ่าน
+  const ok = [
+    ['ม.33 ส่ง 45 ปี (เต็มช่วงทำงาน)', sso(45), 'career.sso.years'],
+    ['ม.33 ส่ง 0 ปี', sso(0), 'career.sso.years'],
+    ['ม.39 ส่ง 45 ปี', mk({ path: 'self39', m39: { years: 45 } }), 'career.m39.years'],
+    ['ข้าราชการ 45 ปี เงินเดือน 1,000,000', gov(1000000, 45), 'career.gov.salary'],
+    ['ข้าราชการ 45 ปี', gov(30000, 45), 'career.gov.years'],
+    ['กอช. 30,000 บาท/ปี', mk({ path: 'freelance', m40: { option: '1', years: '' }, nsfYearly: 30000 }), 'career.nsfYearly']
+  ];
+  for (const [name, plan, key] of ok) assert.equal(C.careerErrors(plan)[key], undefined, `${name}: ต้องผ่าน`);
+  // ส่งเต็ม 45 ปี → อัตรา 20% + 1.5% × 30 = 65% ของเพดาน ไม่เกิน 70%
+  assert.ok(C.ssoRate(45) <= 0.7 + 1e-9, 'อัตราบำนาญ ม.33 ต้องไม่เกิน 70%');
+  assert.ok(rowsOf(sso(45)) > 0, 'ค่าสูงสุดที่ถูกต้องยังต้องคำนวณได้');
+
+  // อายุเกษียณน้อย จำนวนปีต้องเล็กลงตาม (ret 40 → สูงสุด 25 ปี)
+  const young = { ...sso(26), cur: 30, ret: 40 };
+  assert.ok(C.careerErrors(young)['career.sso.years'], 'ret 40 ส่งได้ไม่เกิน 25 ปี');
+  assert.equal(C.careerErrors({ ...sso(25), cur: 30, ret: 40 })['career.sso.years'], undefined);
+}
+console.log('ผ่าน career (ขอบเขตการกรอก)');
+// ข้อความเตือนของช่อง "ปี" ต้องบอกเพดานจริง (อายุเกษียณ − 15) ไม่ใช่ช่วงกว้างๆ
+{
+  const p = { ...base(), career: { path: 'self39', m39: { years: 288888 }, elderly: false, pvd: false } };
+  assert.match(C.careerErrors(p)['career.m39.years'], /ไม่เกิน 45 ปี/);
+  p.career.m39.years = -3;
+  assert.match(C.careerErrors(p)['career.m39.years'], /0 ขึ้นไป/);
+}

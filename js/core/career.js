@@ -257,39 +257,37 @@
     // จำนวนปีที่ทำงาน/ส่งสมทบ ต้องไม่เกิน (อายุเกษียณ − 15)
     const maxYears = Math.max(0, Math.min(50, Number(p.ret) - WORK_START_AGE)) || 0;
     const years = (k, v, msg) => {
-      num(k, v, 0, 50, msg);
-      if (!e[k] && Number(v) > maxYears)
-        e[k] = `จำนวนปีต้องไม่เกิน ${maxYears} ปี (อายุเกษียณ − ${WORK_START_AGE})`;
+      if (blank(v)) e[k] = msg;
+      else if (!finite(v) || Number(v) < 0) e[k] = 'ใช้ตัวเลขตั้งแต่ 0 ขึ้นไป';
+      else if (Number(v) > maxYears) e[k] = `จำนวนปีต้องไม่เกิน ${maxYears} ปี (อายุเกษียณ − ${WORK_START_AGE})`;
     };
     if (c.path === 'private') {
       years('career.sso.years', c.sso.years, 'กรอกจำนวนปีที่ส่งเงินสมทบ');
-      if (ssoWageMode(c) === 'own') num('career.sso.wage', c.sso.wage, 1, 1e7, 'กรอกเงินเดือน หรือเลือกว่าเงินเดือนถึงเพดาน');
+      if (ssoWageMode(c) === 'own') num('career.sso.wage', c.sso.wage, 1, 1e6, 'กรอกเงินเดือน หรือเลือกว่าเงินเดือนถึงเพดาน');
     }
     if (c.path === 'gov_gpf' || c.path === 'gov_old') {
-      num('career.gov.salary', c.gov.salary, 1, 1e7, 'กรอกเงินเดือนปัจจุบัน');
+      num('career.gov.salary', c.gov.salary, 1, 1e6, 'กรอกเงินเดือนปัจจุบัน');
       years('career.gov.years', c.gov.years, 'กรอกอายุราชการรวม');
-      num('career.gov.initial', c.gov.initial, 0, 1e9, '', true);
-      num('career.gov.finalSalary', c.gov.finalSalary, 1, 1e7, '', true);
+      num('career.gov.initial', c.gov.initial, 0, 1e7, '', true);
+      num('career.gov.finalSalary', c.gov.finalSalary, 1, 1e6, '', true);
     }
     if (c.path === 'private') {
       // ค่าชดเชยเกษียณ: กรอกทั้งสองช่อง หรือเว้นว่างทั้งคู่
-      num('career.sev.salary', c.sev.salary, 0, 1e7, '', true);
-      num('career.sev.years', c.sev.years, 0, 50, '', true);
-      num('career.sev.finalSalary', c.sev.finalSalary, 1, 1e7, '', true);
+      num('career.sev.salary', c.sev.salary, 0, 1e6, '', true);
+      if (!blank(c.sev.years)) years('career.sev.years', c.sev.years, '');
+      num('career.sev.finalSalary', c.sev.finalSalary, 1, 1e6, '', true);
       if (!e['career.sev.salary'] && !e['career.sev.years']) {
         if (blank(c.sev.salary) && !blank(c.sev.years)) e['career.sev.salary'] = 'กรอกเงินเดือน หรือเว้นว่างทั้งสองช่อง';
         if (!blank(c.sev.salary) && blank(c.sev.years)) e['career.sev.years'] = 'กรอกอายุงาน หรือเว้นว่างทั้งสองช่อง';
-        if (!e['career.sev.years'] && Number(c.sev.years) > maxYears)
-          e['career.sev.years'] = `จำนวนปีต้องไม่เกิน ${maxYears} ปี (อายุเกษียณ − ${WORK_START_AGE})`;
       }
     }
     if (c.path === 'self39') years('career.m39.years', c.m39.years, 'กรอกจำนวนปีที่ส่งเงินสมทบรวม');
     if (c.path === 'freelance') {
       if (!M40_OPTIONS.some(x => x[0] === String(c.m40.option ?? ''))) e['career.m40.option'] = 'เลือกทางเลือกจากรายการ';
       if (['2', '3'].includes(String(c.m40.option))) years('career.m40.years', c.m40.years, 'กรอกจำนวนปีที่ส่งเงินสมทบ');
-      num('career.m40Lump', c.m40Lump, 0, 1e8, '', true);
+      num('career.m40Lump', c.m40Lump, 0, 1e6, '', true);
       num('career.nsfYearly', c.nsfYearly, 0, 30000, '', true);
-      num('career.nsfPension', c.nsfPension, 0, 1e6, '', true);
+      num('career.nsfPension', c.nsfPension, 0, 1e5, '', true);
     }
     if (c.path === 'student') {
       const s = c.student.startAge;
@@ -322,6 +320,9 @@
       const a = Math.max(cur, age);
       if (amount > 0 && a < end) rows.lumps.push({ label, amount, age: a, type: 'income', basis, career: key });
     };
+    // ช่องที่กรอกเกินช่วงที่เป็นไปได้ (เช่น 288888 ปี) ไม่นำมาคำนวณ ไม่งั้นสรุปด้านข้างจะโชว์ตัวเลขเกินจริง
+    const bad = careerErrors(p),
+      ok = (...keys) => keys.every(k => !bad[k]);
     const retireYear = year + (ret - cur);
     const ssoAge = Math.max(55, ret);
     // ส่งครบ 15 ปีได้บำนาญรายเดือน ไม่ถึง 15 ปีได้บำเหน็จเป็นเงินก้อน
@@ -330,13 +331,13 @@
         income('sso', 'เงินบำนาญชราภาพ ประกันสังคม มาตรา 33', ssoPension(years, wage, retireYear).amount, ssoAge);
       else lump('sso', 'เงินบำเหน็จชราภาพ ประกันสังคม มาตรา 33 (ประมาณ)', ssoLump(years, wage, retireYear).amount, ssoAge);
     };
-    if (c.path === 'private' && finite(c.sso.years)) sso33(c.sso.years, ssoWage(c));
+    if (c.path === 'private' && finite(c.sso.years) && ok('career.sso.years', 'career.sso.wage')) sso33(c.sso.years, ssoWage(c));
     // ค่าชดเชยเกษียณ: เงินเดือนกรอกเป็นราคาวันนี้ ระบบปรับเงินเฟ้อถึงวันเกษียณ
-    if (c.path === 'private' && finite(c.sev.salary) && finite(c.sev.years))
+    if (c.path === 'private' && finite(c.sev.salary) && finite(c.sev.years) && ok('career.sev.salary', 'career.sev.years', 'career.sev.finalSalary'))
       lump('severance', 'ค่าชดเชยเกษียณ (กฎหมายคุ้มครองแรงงาน)', severancePay(sevSalary(c), c.sev.years).amount, ret, 'today');
-    if (c.path === 'self39' && finite(c.m39.years))
+    if (c.path === 'self39' && finite(c.m39.years) && ok('career.m39.years'))
       income('sso39', 'เงินบำนาญชราภาพ ประกันสังคม มาตรา 39', sso39Pension(c.m39.years).amount, Math.max(55, ret));
-    if ((c.path === 'gov_gpf' || c.path === 'gov_old') && finite(c.gov.salary) && finite(c.gov.years)) {
+    if ((c.path === 'gov_gpf' || c.path === 'gov_old') && finite(c.gov.salary) && finite(c.gov.years) && ok('career.gov.salary', 'career.gov.years', 'career.gov.finalSalary')) {
       const pension = c.path === 'gov_gpf' ? govGpfPension(govSalary(c), c.gov.years) : govOldPension(govSalary(c), c.gov.years);
       // ผู้ใช้กรอกเงินเดือนปัจจุบัน บำนาญที่ได้จึงเป็นค่าเงินวันนี้ (basis 'today')
       // สูตรปรับเป็นยอดเงินจริง ณ วันเกษียณด้วยอัตราเงินเฟ้อของแผน
@@ -349,16 +350,16 @@
           lump('gov_living', 'บำเหน็จดำรงชีพ (ข้าราชการบำนาญ)', x.amount, x.age);
       }
       else lump('gov', 'บำเหน็จข้าราชการ', Math.round(govSalary(c) * Number(c.gov.years)), ret, 'today');
-      if (c.path === 'gov_gpf' && finite(c.gov.initial))
+      if (c.path === 'gov_gpf' && finite(c.gov.initial) && ok('career.gov.initial'))
         lump('gpf', 'เงินประเดิม / เงินชดเชย กบข.', Number(c.gov.initial), ret);
     }
     if (c.path === 'freelance') {
       // ยอดจากแอป SSO+ (ถ้ากรอก) ใช้แทนค่าที่ระบบประมาณจากทางเลือกและจำนวนปี
-      const m40 = finite(c.m40Lump) ? Number(c.m40Lump) : m40Lump(c.m40.option, c.m40.years);
+      const m40 = finite(c.m40Lump) && ok('career.m40Lump') ? Number(c.m40Lump) : ok('career.m40.years') ? m40Lump(c.m40.option, c.m40.years) : 0;
       lump('m40', 'เงินบำเหน็จชราภาพ ประกันสังคม มาตรา 40', m40, Math.max(60, ret));
-      if (finite(c.nsfYearly)) lump('nsf', 'เงินที่รัฐสมทบ กอช. (ประมาณ)', nsfMatch(c.nsfYearly, cur, ret), 60);
+      if (finite(c.nsfYearly) && ok('career.nsfYearly')) lump('nsf', 'เงินที่รัฐสมทบ กอช. (ประมาณ)', nsfMatch(c.nsfYearly, cur, ret), 60);
       // แผนเดิมที่กรอกบำนาญ กอช. ไว้ ยังนับต่อเหมือนเดิม
-      if (finite(c.nsfPension)) income('nsf', 'บำนาญ กอช.', Number(c.nsfPension), 60);
+      if (finite(c.nsfPension) && ok('career.nsfPension')) income('nsf', 'บำนาญ กอช.', Number(c.nsfPension), 60);
     }
     if (c.path === 'student') {
       const y = studentYears(c, ret);

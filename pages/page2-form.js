@@ -553,7 +553,7 @@ function careerForm(p) {
     ret = Number(p.ret),
     year = new Date().getFullYear(),
     retireYear = year + (ret - cur),
-    YEARS = { step: 1, required: true },
+    YEARS = { step: 1, min: 0, max: 50, required: true },
     rows = RWCareer.careerRows(p),
     rowFor = key => [...rows.incomes, ...rows.lumps].find(x => x.career === key);
   const startText = r => (r ? `ตั้งแต่อายุ ${r.start ?? r.age} ปี` : '');
@@ -608,7 +608,7 @@ function careerForm(p) {
         'ไม่บังคับ',
         what('ถ้าทำงานบริษัทเดิมไปจนถึงอายุเกษียณของบริษัท กฎหมายบังคับให้บริษัทจ่ายเงินก้อนให้ ยิ่งอยู่นานยิ่งได้มาก (สูงสุด 400 วันของเงินเดือน หรือราว 13 เดือน) แต่ถ้าลาออกเองจะไม่ได้ ถ้ายังไม่รู้ว่าจะอยู่ที่นี่ถึงเกษียณไหม เว้นว่างไว้ก่อนได้ ผลจะไม่สูงเกินจริง') +
           `<div class="grid">${field('career.sev.salary', 'เงินเดือนปัจจุบัน', 'บาท/เดือน', 'เว้นว่างถ้าไม่คิดว่าจะอยู่บริษัทนี้จนเกษียณ')}` +
-          `${field('career.sev.years', 'ถ้าอยู่บริษัทนี้จนเกษียณ จะทำงานที่นี่รวมกี่ปี', 'ปี', 'นับเฉพาะบริษัทปัจจุบัน รวมปีที่ทำมาแล้ว', '', { step: 1 })}` +
+          `${field('career.sev.years', 'ถ้าอยู่บริษัทนี้จนเกษียณ จะทำงานที่นี่รวมกี่ปี', 'ปี', 'นับเฉพาะบริษัทปัจจุบัน รวมปีที่ทำมาแล้ว', '', { step: 1, min: 0, max: 50 })}` +
           `${field(
             'career.sev.finalSalary',
             'เงินเดือนเดือนสุดท้ายก่อนเกษียณ<span class="optional-tag">ไม่บังคับ</span>',
